@@ -1,10 +1,11 @@
 {% if query.witness_records is defined %}
 <section class="panel" aria-labelledby="witness-records-heading">
   <h2 id="witness-records-heading">Witness records</h2>
-  <p class="muted">Observation claims, not endorsements. Signatures, subject binding, operator authority and time policy have not been verified. These records do not change the control result.</p>
+  <p class="muted">Observation claims, not endorsements. Signature and subject-binding results are shown separately from operator authority and time policy, which have not been evaluated. These records do not change the control result.</p>
   {% for receipt in query.witness_records.records %}
   <details style="margin-block: 1rem; overflow-wrap: anywhere;">
     <summary>Witness record {{ loop.index }} — {{ receipt.status }}</summary>
+    <p>{{ receipt.detail }}</p>
     <dl>
       <dt>Receipt ID</dt><dd>{{ receipt.id }}</dd>
       <dt>Subject event ID</dt><dd>{{ receipt.subject_id }}</dd>

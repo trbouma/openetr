@@ -43,11 +43,46 @@ Record lookup also queries the selected evidence relays for kind 1418 with an
 artifact digest. The result pages show matching witness claims separately from
 control and lifecycle results. No changes to core record evaluation are made.
 
-Discovery preserves raw classical and PQ receipts, including unknown versions,
-and labels them **Not verified**. This is a discovery feature, not a witness
-verifier: signatures, exact signed-subject binding, authorization chains,
-recognized authority, and claimed observation times are not evaluated. Do not
-interpret receipt presence as endorsement or proof of a deadline.
+Discovery preserves raw classical and PQ receipts, including unknown versions.
+Stroma's public `validate_signed_event` API verifies both event IDs and signatures;
+Etrix checks receipt versions 1--5, canonical content, exact tags, profile fields,
+time-field consistency, and the commitment to the exact signed subject.
+Results distinguish **Signatures and binding valid**, **Invalid**, **Unsupported**,
+and **Incomplete**. No signature primitives are implemented in the app.
+Authorization chains, recognized authority, and claimed clock accuracy remain
+**Not evaluated**. A consistent timestamp is not an independently trusted time.
+Do not interpret receipt presence or cryptographic validity as endorsement or
+proof of a deadline. Core OpenETR evaluation remains unchanged.
+
+Classical verification needs no extra configuration. ML-DSA and SLH-DSA checks
+require `OPENETR_LIBOQS_PATH` to identify an explicitly installed, compatible native
+liboqs library (currently 0.16.0, with the relevant algorithms and ML-KEM-768
+enabled). The Stroma PQ Python extra is included; it does not install the native
+library. No library is automatically downloaded or selected from receipt data.
+Missing or unavailable native support yields **Unsupported**, never success.
+The default Docker image bundles liboqs at `/opt/liboqs/lib/liboqs.so`, and Compose
+sets `OPENETR_LIBOQS_PATH` to that path by default. No manual library installation,
+mount, or additional `.env` setting is needed for container deployments.
+The native build pins revision `5a1a854b0dc9f2141bdc771c555ee60c37950183`, matching
+Spurline, with ML-DSA-44/65/87, all twelve pure SLH-DSA profiles, and ML-KEM-768
+required by Stroma's backend. Build tools remain in a separate stage. The final
+image checks every supported PQ backend as the unprivileged application user.
+
+Rebuild on the deployment machine using `./refresh-containers.sh`, or:
+
+```sh
+docker compose build web
+docker compose up -d --force-recreate web
+```
+
+Check the installed verification backends without publishing any events:
+
+```sh
+docker compose exec -T web python -c 'import os; from stroma.pq import PQBackend; from stroma.event_algorithms import ALGORITHMS; [print(PQBackend(os.environ["OPENETR_LIBOQS_PATH"], algorithm=a).algorithm) for a in ALGORITHMS if a != "schnorr"]'
+```
+
+For non-container development, provide your platform's native library explicitly;
+a macOS dylib cannot be used inside the Linux container. Restart after configuration changes.
 
 Lookup uses only the selected query relays, never destinations from receipts.
 It is bounded to 200 subjects, 100 candidate receipts per relay, an eight-second

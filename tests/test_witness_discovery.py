@@ -29,7 +29,7 @@ class WitnessDiscoveryTests(unittest.IsolatedAsyncioTestCase):
                 'wss://first,wss://limited,wss://failed', 5)
         self.assertEqual(len(result['records']), 1)
         self.assertEqual(result['records'][0]['sources'], ['wss://first', 'wss://limited'])
-        self.assertEqual(result['records'][0]['status'], 'Not verified')
+        self.assertEqual(result['records'][0]['status'], 'Incomplete')
         self.assertEqual(result['sources'][1]['status'], 'Limit reached')
         self.assertEqual(result['sources'][2]['status'], 'Unavailable or incomplete')
         self.assertEqual(result['authorization'], 'Not evaluated')

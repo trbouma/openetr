@@ -951,6 +951,21 @@ MarkupSafe = ">=2.0"
 i18n = ["Babel (>=2.7)"]
 
 [[package]]
+name = "liboqs-python"
+version = "0.16.0.2"
+description = "Python bindings for liboqs, providing post-quantum public key cryptography algorithms"
+optional = false
+python-versions = ">=3.10"
+files = [
+    {file = "liboqs_python-0.16.0.2-py3-none-any.whl", hash = "sha256:8e80da56cd409600a8366c5cf5099acd08eea4c031e4af225b63ba0c53433d76"},
+    {file = "liboqs_python-0.16.0.2.tar.gz", hash = "sha256:7ab4dee5f84536417a8d0ff0c37238ef440ce22cd8f62d3236370320894c92e7"},
+]
+
+[package.extras]
+dev = ["isort (==5.13.2)", "nose2 (==0.15.1)", "pre-commit (==4.1.0)", "pyasn1 (==0.6.4)", "pyasn1-alt-modules (==0.4.6)", "ruff (==0.9.4)"]
+lint = ["mypy (==1.14.1)", "types-pytz (==2024.2.0.20241221)"]
+
+[[package]]
 name = "markdown"
 version = "3.11"
 description = "Python implementation of John Gruber's Markdown."
@@ -2207,14 +2222,18 @@ develop = false
 aiohttp = ">=3.10,<4"
 bech32 = ">=1.2,<2"
 coincurve = ">=20,<22"
+liboqs-python = {version = "==0.16.0.2", optional = true}
 pycryptodome = ">=3.20,<4"
 yarl = ">=1.9,<2"
+
+[package.extras]
+pq = ["liboqs-python (==0.16.0.2)"]
 
 [package.source]
 type = "git"
 url = "https://github.com/trbouma/stroma.git"
 reference = "main"
-resolved_reference = "a2898d82348b201cb5794f0f00d3d2aca08bf6c5"
+resolved_reference = "af58aa456c230ace898571d7b3f1ed6614a31cd7"
 
 [[package]]
 name = "typing-extensions"
@@ -2455,4 +2474,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.0"
 python-versions = ">=3.11,<3.14"
-content-hash = "3265fba430f3298d7c1a88897bccc87763d45ab0369d4382f48b71d4301a69ec"
+content-hash = "e0b70e1ce7eb1737529a1e92e82b72c73c49f43c74781ef3c75ec7027774419b"

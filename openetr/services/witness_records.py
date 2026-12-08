@@ -5,6 +5,7 @@ import hashlib
 import json
 import secrets
 from datetime import datetime, timezone
+from .witness_verification import verify_witness_record
 
 import aiohttp
 
@@ -15,7 +16,7 @@ MAX_SUBJECTS = 200
 async def query_witness_relay(relay, subject_ids, timeout):
     subscription = secrets.token_hex(8)
     events = []
-    # Keep raw PQ events: Stroma's ordinary Event loader is classical-only.
+    # Retain unsupported/invalid candidates for explicit assessment, not silent omission.
     async with asyncio.timeout(timeout):
         async with aiohttp.ClientSession() as session:
             async with session.ws_connect(relay, max_msg_size=262144) as socket:
@@ -95,4 +96,9 @@ async def discover_witness_records(subjects, relays, timeout):
             if relay not in item['sources']:
                 item['sources'].append(relay)
     report['records'] = list(merged.values())
+    subject_data = {event.id: event.data() for event in subjects if hasattr(event, 'data')}
+    def assess():
+        for record in report['records']:
+            record.update(verify_witness_record(record['raw_event'], subject_data.get(record['subject_id'])))
+    await asyncio.to_thread(assess)
     return report
