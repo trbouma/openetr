@@ -4,6 +4,24 @@ This directory contains a demonstration FastAPI app that is intentionally kept s
 
 ## Separation Rationale
 
+### Interface terminology
+
+The interface follows the [OpenETR vocabulary](https://docs.openetr.org/) and
+[Nostr wire-format terminology](https://docs.openetr.org/openetr/wire-format/):
+Digital Artifact, Evidence Graph, Consequential State, Digital Original,
+Anchor Event (kind 1415), and Evidence Event (kind 1416).
+Legacy DCR and control-graph labels are no longer used in the interface.
+Control Desk remains the application workspace name, not a protocol primitive.
+
+State displays are application summaries of retrieved evidence, not claims of
+complete graph evaluation or legal recognition. Controller keys are not proofs
+of ownership, real-world identity, or authority. Relay readback means matching
+event data was returned; it is distinct from cryptographic verification.
+Witness Records retain separate cryptographic, authorization, and time-policy
+results. Existing routes, field names, event kinds, tags, and signed content are
+unchanged by this terminology update. Earlier overview artwork remains labelled
+as a transfer-focused illustration rather than the complete current model.
+
 The root Poetry package defines `openetr` as the installable component. Files and dependencies under `app/` do not become part of that component unless the root packaging configuration is explicitly changed.
 
 This keeps:

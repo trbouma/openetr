@@ -324,7 +324,7 @@
           Work with warehouse receipts in domain terms while the app translates each action into the general OpenETR protocol.
           This workflow is being built in alignment with the Model Law on Warehouse Receipts (MLWR).
         </p>
-        <p>The receipt is a Digital Artifact identified by byte identity: the digest of its exact bytes. Its Anchor Record and later Evidence Events form a Digital Controllable Record (DCR) from which receipt state is derived.</p>
+        <p>The receipt is a Digital Artifact identified by byte identity: the digest of its exact bytes. Its Anchor Event and later Evidence Events form an Evidence Graph from which receipt state is derived.</p>
         {% if identity.logged_in %}
         <p><strong>Logged in:</strong> <code title="{{ identity.npub }}">{{ identity.npub | short_id }}</code></p>
         <p><strong>Acting Profile:</strong> <code>{{ identity.profile or "no profile selected" }}</code></p>
@@ -336,7 +336,7 @@
           <button type="button" class="ghost-button" onclick="document.getElementById('backup-key-dialog').showModal()">Backup Key</button>
         </div>
         {% else %}
-        <p><strong>Read-only mode:</strong> query receipt DCR evidence and derived state without logging in. Log in to sign records through a warehouse operator or issuer Commitment Profile.</p>
+        <p><strong>Read-only mode:</strong> query receipt Evidence Graph records and derived state without logging in. Log in to sign records through a warehouse operator or issuer Commitment Profile.</p>
         {% endif %}
       </header>
 
@@ -404,8 +404,8 @@
 
       <section class="grid">
         <div class="card">
-          <h2>Query Receipt DCR</h2>
-          <p>Upload a warehouse receipt Digital Artifact and verify the OpenETR DCR evidence associated with its byte identity, including derived holder/controller state and lifecycle state.</p>
+          <h2>Query Receipt Evidence Graph</h2>
+          <p>Upload a warehouse receipt Digital Artifact and verify the OpenETR Evidence Graph records associated with its byte identity, including derived controller state and lifecycle state.</p>
           <form action="/warehouse-receipts/query" method="post" enctype="multipart/form-data">
             <input type="file" name="file" required>
             <span class="field-help">Maximum upload size: {{ upload_limit_label }}.</span>
@@ -414,13 +414,13 @@
               <input type="text" name="relays" value="{{ query_relays }}" placeholder="relay.openetr.org">
               <span class="field-help">Relay domains or URLs are normalized to <code>wss://</code> where needed.</span>
             </label>
-            <button type="submit">Query Receipt DCR</button>
+            <button type="submit">Query Receipt Evidence Graph</button>
           </form>
         </div>
 
         <div class="card">
-          <h2>Create Anchor Record</h2>
-          <p>Publish a signed <code>kind 1415</code> Anchor Record concerning the byte identity of an already-issued warehouse receipt Digital Artifact. The Anchor begins its candidate DCR; later <code>kind 1416</code> Evidence Events express transfer, pledge, release, presentation, and lifecycle completion.</p>
+          <h2>Create Anchor Event</h2>
+          <p>Publish a signed <code>kind 1415</code> Anchor Event concerning the byte identity of an already-issued warehouse receipt Digital Artifact. The Anchor begins its Evidence Graph; later <code>kind 1416</code> Evidence Events express transfer, pledge, release, presentation, and lifecycle completion.</p>
           <form action="/warehouse-receipts/issue" method="post" enctype="multipart/form-data" data-issue-receipt-form>
             <input type="file" name="file" required data-issue-receipt-file>
             <span class="field-help">Maximum upload size: {{ upload_limit_label }}.</span>
@@ -445,9 +445,9 @@
             </label>
             <label style="display:flex; grid-template-columns:auto 1fr; align-items:center; gap:0.55rem; font-weight:700;">
               <input type="checkbox" name="force" value="true">
-              Publish even if this Acting Profile already created an Anchor Record for this receipt digest
+              Publish even if this Acting Profile already created an Anchor Event for this receipt digest
             </label>
-            <button type="submit">Create Anchor Record</button>
+            <button type="submit">Create Anchor Event</button>
           </form>
         </div>
       </section>
@@ -516,7 +516,7 @@
       <section class="panel">
         <h2>Domain Actions</h2>
         <p>
-          These receipt actions are domain names for signed Evidence Events in an OpenETR DCR. Query or create an Anchor Record first, then use the receipt-state page
+          These receipt actions are domain names for signed Evidence Events in an OpenETR Evidence Graph. Query or create an Anchor Event first, then use the receipt-state page
           to transfer, pledge, release, present, or complete the receipt lifecycle.
         </p>
         <ul class="action-list">
@@ -531,7 +531,7 @@
       <section class="panel">
         <h2>Recognition Boundary</h2>
         <p>
-          OpenETR validates DCR evidence and derives consequential receipt state under stated rules. MLWR-style law, local enactment,
+          OpenETR validates Evidence Graph records and derives consequential receipt state under stated rules. MLWR-style law, local enactment,
           registry rules, contract, and institutional policy decide legal validity, protected-holder status, pledge effect,
           priority, warehouse obligations, and final recognition.
         </p>

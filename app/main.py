@@ -96,7 +96,7 @@ if not SESSION_SECRET:
             "OPENETR_APP_SESSION_SECRET or OPENETR_APP_SESSION_SECRET_FILE is required"
         )
     SESSION_SECRET = secrets.token_hex(32)
-SITE_URL = read_runtime_value("OPENETR_SITE_URL", "https://trbouma.github.io/openetr/") or "https://trbouma.github.io/openetr/"
+SITE_URL = read_runtime_value("OPENETR_SITE_URL", "https://docs.openetr.org/") or "https://docs.openetr.org/"
 GIT_COMMIT = read_runtime_value("OPENETR_GIT_COMMIT", "unknown") or "unknown"
 BLOCKSTREAM_API_BASE = read_runtime_value("OPENETR_BLOCKSTREAM_API_BASE", "https://blockstream.info/api") or "https://blockstream.info/api"
 FRIGATE_HOST = read_runtime_value("OPENETR_FRIGATE_HOST", "frigate.2140.dev") or "frigate.2140.dev"
@@ -1717,7 +1717,7 @@ async def warehouse_receipts_issue(
         return await render_warehouse_receipts_page(
             request,
             identity,
-            error_message="Log in with a Control Desk Key before creating a warehouse receipt Anchor Record.",
+            error_message="Log in with a Control Desk Key before creating a warehouse receipt Anchor Event.",
             status_code=400,
         )
 
@@ -1725,7 +1725,7 @@ async def warehouse_receipts_issue(
         return await render_warehouse_receipts_page(
             request,
             identity,
-            error_message="Select a warehouse operator or issuer Acting Profile before creating a warehouse receipt Anchor Record.",
+            error_message="Select a warehouse operator or issuer Acting Profile before creating a warehouse receipt Anchor Event.",
             status_code=400,
         )
 
@@ -1750,7 +1750,7 @@ async def warehouse_receipts_issue(
             request,
             identity,
             error_message=(
-                "This receipt Digital Artifact already has an Anchor Record from the Acting Profile. "
+                "This receipt Digital Artifact already has an Anchor Event from the Acting Profile. "
                 "Select the force checkbox if you intentionally want to publish another Anchor Event."
             ),
             status_code=400,
@@ -1799,7 +1799,7 @@ async def warehouse_receipts_issue(
         relays=validated_relays,
         query_context=query_context,
         issue_result=issue_result,
-        success_message="Warehouse receipt Anchor Record published through the shared OpenETR service.",
+        success_message="Warehouse receipt Anchor Event published through the shared OpenETR service.",
         media_preview=upload.media_preview,
         blossom_storage=blossom_storage,
     )
@@ -1886,7 +1886,7 @@ async def digital_product_passports_create(
         return await render_digital_product_passports_page(
             request,
             identity,
-            error_message="Log in with a Control Desk Key before creating a Product Passport Anchor Record.",
+            error_message="Log in with a Control Desk Key before creating a Product Passport Anchor Event.",
             status_code=400,
         )
 
@@ -1894,7 +1894,7 @@ async def digital_product_passports_create(
         return await render_digital_product_passports_page(
             request,
             identity,
-            error_message="Select a manufacturer, importer, or issuer Acting Profile before creating a Product Passport Anchor Record.",
+            error_message="Select a manufacturer, importer, or issuer Acting Profile before creating a Product Passport Anchor Event.",
             status_code=400,
         )
 
@@ -1920,7 +1920,7 @@ async def digital_product_passports_create(
             request,
             identity,
             error_message=(
-                "This Product Passport Digital Artifact already has an Anchor Record from the Acting Profile. "
+                "This Product Passport Digital Artifact already has an Anchor Event from the Acting Profile. "
                 "Select the force checkbox if you intentionally want to publish another Anchor Event."
             ),
             status_code=400,
@@ -1985,7 +1985,7 @@ async def digital_product_passports_create(
             "relays": validated_relays,
             "query": query_context,
             "issue_result": issue_result,
-            "success_message": "Product Passport Anchor Record published through the shared OpenETR service.",
+            "success_message": "Product Passport Anchor Event published through the shared OpenETR service.",
             "media_preview": upload.media_preview,
             "blossom_storage": blossom_storage,
             **qr_context_for_digest(request, issue_result["sha256"]),
@@ -3818,12 +3818,12 @@ async def issue_etr_from_upload(
 
     if not identity.get("logged_in"):
         template_context = await get_default_template_context(identity)
-        template_context["error_message"] = "You must log in with a Control Desk Key before creating an Anchor Record."
+        template_context["error_message"] = "You must log in with a Control Desk Key before creating an Anchor Event."
         return templates.TemplateResponse(request, "index.html", template_context, status_code=400)
 
     if not identity.get("profile"):
         template_context = await get_default_template_context(identity)
-        template_context["error_message"] = "Select an Acting Profile before creating an Anchor Record."
+        template_context["error_message"] = "Select an Acting Profile before creating an Anchor Event."
         return templates.TemplateResponse(request, "index.html", template_context, status_code=400)
 
     confirmation = request.query_params.get("confirm") == "true"

@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ app_title }} Query Result</title>
-    <meta name="description" content="OpenETR control graph query result for a controllable record, showing signed control evidence, current controller state, linked evidence, and recognition context.">
-    <meta property="og:title" content="OpenETR Control Graph">
-    <meta property="og:description" content="View signed OpenETR control evidence for a controllable record identified by byte identity.">
+    <meta name="description" content="OpenETR Evidence Graph query results, with signed events, derived state summaries, and recognition boundaries.">
+    <meta property="og:title" content="OpenETR Evidence Graph">
+    <meta property="og:description" content="View signed OpenETR evidence concerning a Digital Artifact identified by its exact bytes.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="OpenETR Control Graph">
-    <meta name="twitter:description" content="Signed control evidence for a controllable record identified by byte identity.">
+    <meta name="twitter:title" content="OpenETR Evidence Graph">
+    <meta name="twitter:description" content="Signed evidence and derived state for a byte-identified Digital Artifact.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -246,13 +246,14 @@
       </section>
       {% endif %}
       <section class="panel">
-        <p class="eyebrow">OpenETR Digital Controllable Record</p>
-        <h1>DCR And Consequential State</h1>
+        <p class="eyebrow">OpenETR Evidence Graph</p>
+        <h1>Evidence Graph And Consequential State</h1>
         <p class="section-intro">
-          This verification view shows candidate Anchor Records, signed Evidence Events, and the consequential state derived for {{ filename }} under the OpenETR base rules.
-          The DCR is bound to the file's byte identity: the SHA-256 digest of its exact bytes.
+          This view shows retrieved Anchor Events, signed Evidence Events, and the application's derived state summary for {{ filename }}.
+          The Evidence Graph is bound to the file's byte identity: the SHA-256 digest of its exact bytes.
           Recognition and legal effect remain matters for the applicable verifier policy, domain profile, rule book, or law.
         </p>
+        {% include '_evaluation_boundary.html' %}
         <div class="summary-grid">
           <div class="summary-card">
             <p class="summary-label">Lifecycle</p>
@@ -269,7 +270,7 @@
             </p>
           </div>
           <div class="summary-card">
-            <p class="summary-label">Current Controller</p>
+            <p class="summary-label">Derived Controller</p>
             <p class="summary-value">
               {% if query.current_controller and query.current_controller.npub %}
               <span class="mono" title="{{ query.current_controller.npub }}">{{ query.current_controller.npub | short_id }}</span>
@@ -302,15 +303,15 @@
 
       {% if query.no_events %}
       <section class="panel">
-        <h2>No DCR Found</h2>
-        <p class="muted">No matching Anchor Records were returned for this Digital Artifact byte identity.</p>
+        <h2>No Anchor Event Returned</h2>
+        <p class="muted">No matching Anchor Events were returned for this Digital Artifact byte identity.</p>
       </section>
       {% include "_media_preview.html" %}
       {% include "_etr_query_qr.html" %}
       {% include "_blossom_storage.html" %}
       {% else %}
       <section class="panel">
-        <h2>DCR Anchored By</h2>
+        <h2>Evidence Graph Anchored By</h2>
         <div class="kv">
           <div class="muted">Anchor signer</div><div class="mono" title="{{ query.initial_event.author_npub }}">{{ query.initial_event.author_npub | short_id }}</div>
           <div class="muted">Anchored at</div><div>{{ query.initial_event.created_at }}</div>
@@ -329,7 +330,7 @@
       </section>
 
       <section class="panel">
-        <h2>Current Controller</h2>
+        <h2>Derived Controller</h2>
         <div class="kv">
           <div class="muted">Controller</div>
           <div class="mono">{{ query.current_controller.npub or "none" }}</div>
@@ -359,7 +360,7 @@
       </section>
 
       <section class="panel">
-        <h2>DCR Chain Summary</h2>
+        <h2>Evidence Paths</h2>
         <p class="muted">Legend: ++ Anchor, -> transfer, -- terminate, => attest, +$ encumber, -$ discharge, ** redeem</p>
         {% for chain in query.summary_control_chains %}
         <div class="event">
@@ -369,7 +370,7 @@
           {% endfor %}
         </div>
         {% else %}
-        <p class="muted">No control chain summary is available.</p>
+        <p class="muted">No evidence path summary is available.</p>
         {% endfor %}
       </section>
 
@@ -381,7 +382,7 @@
 
       {% if issue_result %}
       <section class="panel">
-        <h2>Anchor Record Result</h2>
+        <h2>Anchor Event Result</h2>
         <div class="kv">
           <div class="muted">Anchor Event ID</div><div class="mono">{{ issue_result.event_id }}</div>
           <div class="muted">Acting Profile key</div><div class="mono" title="{{ issue_result.signer_npub }}">{{ issue_result.signer_npub | short_id }}</div>
@@ -442,7 +443,7 @@
       </section>
 
       <section class="panel">
-        <h2>Technical DCR Details</h2>
+        <h2>Technical Evidence Graph Details</h2>
         <p class="section-intro">Relay filters, event IDs, and raw event fields for audit and debugging.</p>
         <div class="kv">
           <div class="muted">Relays</div><div class="mono">{{ relays }}</div>

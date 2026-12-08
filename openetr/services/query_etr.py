@@ -344,13 +344,13 @@ async def build_query_etr_result(
                 "code": "multiple_origin_events",
                 "severity": "warning",
                 "message": (
-                    "Multiple OpenETR Anchor Records were found for this object digest. "
-                    "A verifier should distinguish these records by Anchor Record ID and issuer policy."
+                    "Multiple OpenETR Anchor Events were found for this object digest. "
+                    "A verifier should distinguish these records by Anchor Event ID and issuer policy."
                 ),
                 "origin_event_count": len(all_events),
                 "event_ids": [evt.id for evt in all_events],
                 "selected_initial_event_id": all_events[0].id,
-                "selection_basis": "earliest Anchor Record by created_at/id",
+                "selection_basis": "earliest Anchor Event by created_at/id",
             }
         )
 
@@ -376,7 +376,7 @@ async def build_query_etr_result(
         current_controller_profile = compact_profile(initial_profile)
         result["summary_control_chains"] = [
             {
-                "label": "control chain 1",
+                "label": "evidence path 1",
                 "steps": [
                     {
                         "marker": "++",
@@ -394,7 +394,7 @@ async def build_query_etr_result(
             "is_current_profile": author_pubkey_hex is not None and initial_event.pub_key == author_pubkey_hex,
         }
         result["lifecycle_state"] = "active"
-        result["lifecycle_basis"] = "Anchor Record"
+        result["lifecycle_basis"] = "Anchor Event"
         return result
 
     async def encumbrance_item(encumber_event: Event, discharge_events: list[Event]) -> dict[str, Any]:
@@ -492,7 +492,7 @@ async def build_query_etr_result(
                 previous_event = evt
                 previous_controller_pubkey_hex = current_controller_after_event(previous_controller_pubkey_hex, evt)
 
-            label = f"control chain {group_index}"
+            label = f"evidence path {group_index}"
             if len(root_paths) > 1:
                 label = f"{label}.{path_index}"
             result["summary_control_chains"].append({"label": label, "steps": steps})
@@ -554,5 +554,5 @@ async def build_query_etr_result(
         result["lifecycle_basis"] = "latest lifecycle event is transfer initiate"
     else:
         result["lifecycle_state"] = "active"
-        result["lifecycle_basis"] = "Anchor Record"
+        result["lifecycle_basis"] = "Anchor Event"
     return result

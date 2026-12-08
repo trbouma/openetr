@@ -4,9 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ app_title }} Control Desk</title>
-    <meta name="description" content="OpenETR is a connective control layer for controllable records, using byte identity and signed control graphs to create durable evidence across existing systems.">
+    <meta name="description" content="Explore signed evidence concerning Digital Artifacts and the Consequential State derived from it.">
     <meta property="og:title" content="OpenETR">
-    <meta property="og:description" content="A control layer for electronic transferable records and other controllable records. OpenETR creates portable, cryptographically self-contained evidence that can work behind existing systems.">
+    <meta property="og:description" content="Digital Artifacts, portable Evidence Graphs, and independently reproducible Consequential State.">
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://openetr.org/assets/images/openetr-social.png">
     <meta property="og:image:width" content="1200">
@@ -14,7 +14,7 @@
     <meta property="og:image:alt" content="OpenETR: Portable control for transferable records.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="OpenETR">
-    <meta name="twitter:description" content="A control layer for electronic transferable records and other controllable records.">
+    <meta name="twitter:description" content="Digital Artifacts, Evidence Graphs, and Consequential State.">
     <meta name="twitter:image" content="https://openetr.org/assets/images/openetr-social.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -221,13 +221,13 @@
         <div class="hero-heading">
           <div>
             <p class="eyebrow">OpenETR Control Desk</p>
-            <h1>Query A Digital Controllable Record</h1>
+            <h1>Query an Evidence Graph</h1>
           </div>
           <img class="brand-mark" src="/assets/images/openetr.png" alt="OpenETR logo">
         </div>
         <p>
-          OpenETR identifies a Digital Artifact by byte identity: the digest of its exact bytes. An Anchor Record and any later Evidence Events
-          form a Digital Controllable Record (DCR) that can be queried, validated, and interpreted across domains.
+          OpenETR identifies a Digital Artifact by byte identity: the digest of its exact bytes. An Anchor Event and any later Evidence Events
+          form an Evidence Graph that can be queried, validated, and interpreted across domains.
           Protocol rules derive Consequential State; external recognition determines its effect.
         </p>
       </header>
@@ -237,8 +237,8 @@
 
       <section class="grid">
         <div class="card">
-          <h2>Query DCR</h2>
-          <p>Upload any document or product data file to query the OpenETR DCR associated with its Digital Artifact byte identity.</p>
+          <h2>Query Evidence Graph</h2>
+          <p>Upload any document or product data file to query the OpenETR Evidence Graph associated with its Digital Artifact byte identity.</p>
           <form action="/api/query-etr-from-upload" method="post" enctype="multipart/form-data">
             <input type="file" name="file" required>
             <span class="field-help">Maximum upload size: {{ upload_limit_label }}.</span>
@@ -252,7 +252,7 @@
               <input type="url" name="blossom_server" value="{{ blossom_server }}" placeholder="https://blossom.example.org">
               <span class="field-help">Checked alongside configured servers and verified anchor hints.</span>
             </label>
-            <button type="submit">Query DCR</button>
+            <button type="submit">Query Evidence Graph</button>
           </form>
         </div>
 
@@ -261,11 +261,11 @@
           <div class="domain-grid">
             <a class="domain-link" href="/warehouse-receipts">
               Warehouse Receipts
-              <span>Create and query receipt DCRs, then transfer, pledge, release, present, and complete their domain workflows.</span>
+              <span>Create and query receipt Evidence Graphs, then transfer, pledge, release, present, and complete their domain workflows.</span>
             </a>
             <a class="domain-link" href="/digital-product-passports">
               Product Passports
-              <span>Create and query Product Passport DCRs for product data, compliance evidence, and lifecycle attestations.</span>
+              <span>Create and query Product Passport Evidence Graphs for product data, compliance evidence, and lifecycle attestations.</span>
             </a>
           </div>
         </div>

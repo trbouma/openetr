@@ -196,11 +196,11 @@
       {% if success_message %}<div class="notice">{{ success_message }}</div>{% endif %}
 
       <section class="panel">
-        <p class="eyebrow">Warehouse Receipt DCR</p>
+        <p class="eyebrow">Warehouse Receipt Evidence Graph</p>
         <h1>{{ filename }}</h1>
         <p>
-          This page renders the Digital Controllable Record associated with a warehouse receipt Digital Artifact.
-          The Anchor Record, later Evidence Events, and derived receipt state are produced by shared OpenETR services.
+          This page renders the Evidence Graph associated with a warehouse receipt Digital Artifact.
+          The Anchor Event, later Evidence Events, and derived receipt state are produced by shared OpenETR services.
         </p>
         <div class="kv">
           <div class="muted">Digital Artifact</div><div>{{ filename }}</div>
@@ -221,7 +221,7 @@
 
       {% if issue_result %}
       <section class="panel">
-        <h2>Anchor Record Created</h2>
+        <h2>Anchor Event Created</h2>
         <div class="kv">
           <div class="muted">Anchor Event ID</div><div class="mono">{{ issue_result.event_id }}</div>
           <div class="muted">Acting Profile key</div><div class="mono" title="{{ issue_result.signer_npub }}">{{ issue_result.signer_npub | short_id }}</div>
@@ -240,7 +240,7 @@
           <div class="muted">Event id</div><div class="mono">{{ control_result.event_id }}</div>
           <div class="muted">Prior event</div><div class="mono">{{ control_result.prior_event_id }}</div>
           <div class="muted">Anchor event</div><div class="mono">{{ control_result.origin_event_id }}</div>
-          <div class="muted">Verification</div><div>{{ control_result.verification.exact }}/{{ control_result.verification.total }} exact relay match(es)</div>
+          <div class="muted">Relay readback</div><div>{{ control_result.verification.exact }}/{{ control_result.verification.total }} exact relay match(es)</div>
         </div>
       </section>
       {% endif %}
@@ -249,7 +249,7 @@
       {% if query.no_events %}
       <section class="panel warning">
         <h2>No Receipt Anchor Found</h2>
-        <p>No OpenETR Anchor Record was returned for this warehouse receipt byte identity.</p>
+        <p>No OpenETR Anchor Event was returned for this warehouse receipt byte identity.</p>
       </section>
       {% else %}
       <section class="panel">
@@ -282,7 +282,8 @@
       </section>
 
       <section class="panel">
-        <h2>Derived Holder / Controller State</h2>
+        <h2>Derived Controller State</h2>
+        {% include '_evaluation_boundary.html' %}
         <div class="kv">
           <div class="muted">Controller npub</div><div class="mono">{{ query.current_controller.npub or "none" }}</div>
           <div class="muted">Basis</div><div>{{ query.current_controller.basis }}</div>
@@ -413,7 +414,7 @@
       {% endif %}
 
       <section class="panel">
-        <h2>Receipt DCR History</h2>
+        <h2>Receipt Evidence Paths</h2>
         <p class="muted">Legend: ++ Anchor, -> transfer, -- termination, => attestation, +$ encumbrance, -$ discharge, ** presentation/redemption.</p>
         {% for chain in query.summary_control_chains %}
         <div class="event">
@@ -423,7 +424,7 @@
           {% endfor %}
         </div>
         {% else %}
-        <p>No control chain summary is available.</p>
+        <p>No evidence path summary is available.</p>
         {% endfor %}
       </section>
 

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151915">
   <title>Check Record · OpenETR</title>
-  <meta name="description" content="Check durable OpenETR DCR evidence for a Digital Artifact identified by byte identity.">
+  <meta name="description" content="Check durable OpenETR Evidence Graph records for a Digital Artifact identified by byte identity.">
   <meta property="og:title" content="Check OpenETR Record">
-  <meta property="og:description" content="Human-readable Anchor Record, Evidence Event, and consequential-state view for an OpenETR DCR.">
+  <meta property="og:description" content="Human-readable Anchor Event, Evidence Event, and consequential-state view for an OpenETR Evidence Graph.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Check OpenETR Record">
-  <meta name="twitter:description" content="Human-readable Anchor Record, Evidence Event, and consequential-state view for an OpenETR DCR.">
+  <meta name="twitter:description" content="Human-readable Anchor Event, Evidence Event, and consequential-state view for an OpenETR Evidence Graph.">
   <style>
     :root {
       color-scheme: dark;
@@ -361,17 +361,18 @@
 
     <h1>Check Record</h1>
 
-    <p class="advisory"><strong>OpenETR evidence.</strong> This page checks the public Digital Controllable Record for a Digital Artifact identified by byte identity.</p>
+    <p class="advisory"><strong>OpenETR evidence.</strong> This page checks the public Evidence Graph for a Digital Artifact identified by byte identity.</p>
 
     {% if query.no_events %}
     <section class="panel" aria-labelledby="record-status-heading">
-      <h2 id="record-status-heading">No Anchor Record Found</h2>
-      <p>No OpenETR Anchor Record was returned for this Digital Artifact byte identity.</p>
+      <h2 id="record-status-heading">No Anchor Event Returned</h2>
+      <p>No OpenETR Anchor Event was returned for this Digital Artifact byte identity.</p>
       <p class="openetr-source">Byte identity digest: <code>{{ sha256 }}</code></p>
     </section>
     {% else %}
     <section class="panel" aria-labelledby="record-status-heading">
-      <h2 id="record-status-heading">Consequential State</h2>
+      <h2 id="record-status-heading">Consequential State Summary</h2>
+      {% include '_evaluation_boundary.html' %}
       <div class="status-grid">
         <div class="status-item">
           <p class="record-fingerprint">
@@ -399,7 +400,7 @@
           {{ profile_summary(query.initial_profile) }}
         </div>
         <div class="status-item">
-          <span class="status-label">Current controller</span>
+          <span class="status-label">Derived controller</span>
           <span class="status-value">
             {% if query.current_controller and query.current_controller.npub %}
             <code title="{{ query.current_controller.npub }}">{{ query.current_controller.npub | short_id }}</code>
