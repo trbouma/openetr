@@ -46,7 +46,13 @@ Local hiding, access restrictions, and administrative removal can serve legitima
 
 The proposed behavior is not the current general deletion rule in [NIP-09](https://github.com/nostr-protocol/nips/blob/master/09.md). A future amendment would need to define its scope, target classification, compatibility with mutable records, policy discovery, and the distinction between acknowledging a deletion request and carrying it out. Specialized deployments can evaluate the policy first, with their differences disclosed.
 
-Post-quantum signatures are a separate avenue for protecting long-lived evidence. The proposed Stroma and Spurline integration could support experiments with ML-DSA-44 anchors, but a new signature format requires an explicit OpenETR interoperability profile. It does not automatically establish authority or make evidence permanently available. Storage resilience and cryptographic resilience should be tested independently.
+Post-quantum signatures are a separate avenue for protecting long-lived evidence.
+Spurline now has a reported remote ML-DSA-44 record-and-witness-receipt test,
+documented in its [deployment milestone](https://github.com/trbouma/spurline/blob/main/docs/pq-witness-milestone.md).
+OpenETR's draft witness specification describes the optional PQ receipt profile;
+this is not automatic PQ support in OpenETR's core wire format or applications.
+It does not establish authority or make evidence permanently available. Storage
+resilience and cryptographic resilience should be tested independently.
 
 ## Recommended next steps
 

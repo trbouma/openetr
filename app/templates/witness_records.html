@@ -1,0 +1,27 @@
+{% if query.witness_records is defined %}
+<section class="panel" aria-labelledby="witness-records-heading">
+  <h2 id="witness-records-heading">Witness records</h2>
+  <p class="muted">Observation claims, not endorsements. Signatures, subject binding, operator authority and time policy have not been verified. These records do not change the control result.</p>
+  {% for receipt in query.witness_records.records %}
+  <details style="margin-block: 1rem; overflow-wrap: anywhere;">
+    <summary>Witness record {{ loop.index }} — {{ receipt.status }}</summary>
+    <dl>
+      <dt>Receipt ID</dt><dd>{{ receipt.id }}</dd>
+      <dt>Subject event ID</dt><dd>{{ receipt.subject_id }}</dd>
+      <dt>Signing profile (claimed)</dt><dd>{{ receipt.receipt_profile }}</dd>
+      <dt>Receipt version</dt><dd>{{ receipt.version }}</dd>
+      <dt>Observation time (claimed Unix milliseconds)</dt><dd>{{ receipt.observed_at_ms }}</dd>
+      <dt>Found on</dt><dd>{{ receipt.sources | join(', ') }}</dd>
+    </dl>
+    <details><summary>Signed event data</summary><pre style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ receipt.raw_event | tojson(indent=2) }}</pre></details>
+  </details>
+  {% else %}
+  <p>No matching witness records were returned. This does not establish that none exist.</p>
+  {% endfor %}
+  <details style="overflow-wrap: anywhere;"><summary>Lookup coverage</summary>
+    <p>{{ query.witness_records.queried_at }}; up to {{ query.witness_records.receipt_limit }} candidate receipts per relay.</p>
+    {% if query.witness_records.subject_limit_reached %}<p>Subject lookup was limited to the first 200 events.</p>{% endif %}
+    <ul>{% for source in query.witness_records.sources %}<li>{{ source.relay }}: {{ source.status }}</li>{% else %}<li>No subject events available to query.</li>{% endfor %}</ul>
+  </details>
+</section>
+{% endif %}

@@ -36,6 +36,26 @@ This installs the web-only dependencies used by the demo app, including FastAPI,
 
 ## Run
 
+### Witness discovery
+
+Record lookup also queries the selected evidence relays for kind 1418 with an
+`#e` filter containing the retrieved Anchor and Evidence event IDs, not the
+artifact digest. The result pages show matching witness claims separately from
+control and lifecycle results. No changes to core record evaluation are made.
+
+Discovery preserves raw classical and PQ receipts, including unknown versions,
+and labels them **Not verified**. This is a discovery feature, not a witness
+verifier: signatures, exact signed-subject binding, authorization chains,
+recognized authority, and claimed observation times are not evaluated. Do not
+interpret receipt presence as endorsement or proof of a deadline.
+
+Lookup uses only the selected query relays, never destinations from receipts.
+It is bounded to 200 subjects, 100 candidate receipts per relay, an eight-second
+maximum per relay, and four concurrent queries. Coverage shows failures and
+limits; an empty result does not establish that no witness exists. Exact copies
+are merged with their sources retained; different signed bytes remain separate.
+Reload the record lookup to discover a receipt issued after the original query.
+
 From the repo root:
 
 ```sh

@@ -8,6 +8,7 @@ from typing import Any
 
 
 from openetr.relay import query_events
+from openetr.services.witness_records import discover_witness_records
 
 from openetr.config import DEFAULT_KIND, DEFAULT_LIMIT, DEFAULT_QUERY_TIMEOUT
 from openetr.control import (
@@ -296,6 +297,7 @@ async def build_query_etr_result(
     all_events.sort(key=lambda event: (int(event.created_at), event.id), reverse=False)
     events.sort(key=lambda event: (int(event.created_at), event.id), reverse=False)
     transfer_events.sort(key=lambda event: (int(event.created_at), event.id), reverse=False)
+    witness_records = await discover_witness_records(all_events + transfer_events, relays, timeout)
 
     profile_cache: dict[str, dict | None] = {}
 
@@ -310,6 +312,7 @@ async def build_query_etr_result(
         return profile_cache[pubkey_hex]
 
     result: dict[str, Any] = {
+        "witness_records": witness_records,
         "origin_kind": DEFAULT_KIND,
         "control_event_kind": CONTROL_TRANSFER_KIND,
         "relay_filter": all_events_filter,

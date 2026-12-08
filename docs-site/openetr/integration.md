@@ -29,7 +29,15 @@ versioning; existing ruleset semantics remain unchanged.
 See [Relays as Accountable Witnesses](../policy-briefs/relays-as-accountable-witnesses.md)
 for the architectural rationale.
 
-The [Witness Record Specification (draft 0.1)](https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_WITNESS_RECORD_SPEC.md)
+Spurline additionally implements optional PQ-signed version-4 receipts and
+explicit until-revoked witness authorization. These preserve the subject event
+and require separate algorithm, policy/key-binding and lifecycle verification.
+They do not imply PQ support in the OpenETR component or Oakgate, or change core
+ruleset outcomes. Unknown profiles must remain unsupported rather than being
+displayed as successfully verified. See the
+[deployed PQ milestone](https://github.com/trbouma/spurline/blob/main/docs/pq-witness-milestone.md).
+
+The [Witness Record Specification (draft 0.2)](https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_WITNESS_RECORD_SPEC.md)
 defines proposed producer and verifier requirements, compatible receipt
 versions, and separate cryptographic, authorization and time-policy outcomes.
 It is an optional draft, not a change to Core Record Ruleset 1.0.

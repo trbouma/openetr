@@ -1,8 +1,8 @@
 # Relay Witness Records for OpenETR
 
-*Design note | 31 October 2026 | Experimental implemented convention, non-normative*
+*Design note | Updated 7 December 2026 | Experimental implemented convention, non-normative*
 
-The companion [Witness Record Specification, draft 0.1](./OPENETR_WITNESS_RECORD_SPEC.md)
+The companion [Witness Record Specification, draft 0.2](./OPENETR_WITNESS_RECORD_SPEC.md)
 now proposes explicit conformance requirements. This note retains the rationale
 and standards roadmap; publication of the draft is not standards adoption.
 
@@ -10,8 +10,10 @@ and standards roadmap; publication of the draft is not standards adoption.
 
 Witness Records are an **optional extension to relay capabilities and OpenETR
 integrations**, carried using existing Nostr events and queries. They are not a
-change to Nostr's event envelope, signatures, WebSocket messages or subscription
-filters. A witnessing relay additionally acts as an event author; an aware client
+change to Nostr's event envelope, WebSocket messages or subscription filters.
+Classical receipt versions use ordinary Nostr signatures; optional PQ version 4
+uses experimental NIP-PQ signature profiles which ordinary clients may reject.
+A witnessing relay additionally acts as an event author; an aware client
 interprets its observation-receipt schema. Clients that do not implement the
 convention need not interpret those events, and relays remain free to apply their
 ordinary admission and retention policies. Protocol compatibility does not mean
@@ -73,6 +75,31 @@ checks, and display alongside anchor evidence. This demonstrates the convention
 between these implementations, not universal interoperability or standards
 conformance. Full relying-party commissioning, authorization lifecycle, compromise
 and clock-policy evaluation remains separate from these cryptographic checks.
+
+### PQ deployment update
+
+Spurline can automatically issue a separate PQ-signed kind-1418 receipt for
+eligible kind-1415/1416 events, without changing the original event. Version 4
+binds the receipt's ML-DSA signing key to the classical commissioned service
+through an operator-approved policy. The operator key approves permission, the
+service key signs requests, and the PQ key signs receipts. These are separate roles.
+
+On 7 December 2026 the operator reported a successful remote ML-DSA-44 record
+and receipt round trip in 1.52 seconds after importing an until-revoked grant.
+The [Spurline milestone](https://github.com/trbouma/spurline/blob/main/docs/pq-witness-milestone.md)
+records the event IDs and procedure. The run exercised kind 1415, not kind 1416
+or every supported algorithm. It is deployment evidence, not standards approval.
+
+Until-revoked authorization is explicit signed permission, not a default or a
+configuration override. Its authorization schema version 3 has no automatic
+expiry; the request still has a 24-hour signing/import window. Suspension,
+revocation, policy/key approval and issuance safeguards remain. An old grant
+does not establish absence of later revocation. Receipt and authorization
+version numbers describe different schemas.
+
+This update does not add PQ verification to OpenETR or Oakgate code. Classical
+support described below remains distinct from optional PQ interoperability and
+full relying-party trust assessment. Core Record Ruleset 1.0 is unchanged.
 
 The deployed system-clock profile (schema version 3) declares
 `clock_basis: "system-clock"`, `clock_accuracy: "unspecified"` and

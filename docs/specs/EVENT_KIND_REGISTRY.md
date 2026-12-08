@@ -34,11 +34,17 @@ Suggested status values:
 
 ### `1418` Witness Record (Draft)
 
-The [Witness Record Specification, draft 0.1](./OPENETR_WITNESS_RECORD_SPEC.md)
+The [Witness Record Specification, draft 0.2](./OPENETR_WITNESS_RECORD_SPEC.md)
 defines the experimental Spurline-compatible receipt profiles and separate
 verification/trust assessment. Witness Records do not themselves change Core
 Record Ruleset 1.0 results. This local registry entry does not claim global
 allocation or approval by the Nostr standards community.
+
+Versions 1–3 are classical receipts. Optional version 4 describes PQ-signed
+receipts for exact signed kind-1415/1416 subjects. This remains separate from
+the subject's consequential meaning and does not enable PQ support in existing
+OpenETR applications automatically. Authorization versions are separate from
+receipt versions; the draft describes Spurline's until-revoked authorization.
 
 ### `1415` Anchor Event
 

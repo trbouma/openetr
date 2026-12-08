@@ -167,10 +167,42 @@ in Spurline. Oakgate discovers and displays receipts after checking signatures
 and binding to the exact signed anchor or notice, separately from the core
 ruleset result. Full application witness-trust evaluation remains outstanding.
 
-The deployed version-3 profile uses the relay's system clock with explicitly
+The classical version-3 profile uses the relay's system clock with explicitly
 unspecified accuracy. This supplies an independent, attributable observation
 claim, not a bounded-accuracy timestamp guarantee. A receipt's valid signature
 does not itself establish commissioning, current authorization or truthful time.
+
+### A deployed post-quantum example
+
+Spurline now also supports experimental post-quantum witness receipts. It keeps
+the original kind-1415 or kind-1416 record unchanged and publishes a separate
+kind-1418 receipt: "I observed this exact signed record." The receipt does not
+say that the contents are true or decide which control graph should be recognized.
+
+Three keys serve distinct purposes. The **operator key** approves the policy and
+permission to witness. The **service key** identifies the relay and signs its
+requests. The **PQ witness key** signs the observation receipts. The approved
+policy links that PQ public key to the service; a new key alone grants no authority.
+
+On 7 December 2026, the operator reported a successful remote ML-DSA-44 test
+against Spurline's public endpoint: a record was accepted and retrieved, and
+its PQ receipt and policy binding verified. The run passed in 1.52 seconds.
+See the [deployment milestone](https://github.com/trbouma/spurline/blob/main/docs/pq-witness-milestone.md)
+for the public event IDs, test procedure and limitations. This exercised a
+kind-1415 record, not every event kind or signature algorithm.
+
+For continuity, an operator may explicitly authorize witnessing **until revoked**
+instead of renewing a timed grant periodically. The request still needs signing
+and import within 24 hours, but the approved permission has no automatic expiry.
+It remains bound to the reviewed policy and keys; suspension and signed revocation
+still apply. Relying parties must consider current revocation evidence, not assume
+that an old signature proves present permission.
+
+PQ receipts use receipt version 4. Until-revoked permission uses a separate
+authorization version 3. Neither is a change to OpenETR's core rules, and this
+documentation does not mean OpenETR or Oakgate already verifies these new
+profiles. PQ signatures do not encrypt records or improve clock accuracy; the
+commissioning and operator authorization chain still uses classical signatures.
 
 The next steps are to test the experimental receipt profile across applications,
 exercise durable observation and publication, assess compromise handling, and add
@@ -184,7 +216,7 @@ their meaning.**
 
 ## Supporting design
 
-The [Witness Record Specification (draft 0.1)](https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_WITNESS_RECORD_SPEC.md)
+The [Witness Record Specification (draft 0.2)](https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_WITNESS_RECORD_SPEC.md)
 proposes interoperable requirements based on the experimental convention.
 Kind 1418 remains provisional; publication does not imply standards adoption
 or certification of current implementations.
