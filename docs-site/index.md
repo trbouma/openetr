@@ -9,6 +9,19 @@ Explore the possibilities in your domain:
 [**Academic Records**](policy-briefs/academic-records-need-consequential-state.md) |
 [**Apostille Records**](policy-briefs/apostille-records-need-consequential-state.md)
 
+![Four interlocking OpenETR concepts: Hash-Based Identifier, Key-Based Identifier, Evidence Graph, and Consequential State, with Recognition outside the puzzle. Evidence is evaluated under a rulebook; the resulting state is recognized for a purpose.](assets/images/openetr-four-connected-concepts.png)
+
+OpenETR brings four concepts together. A **Hash-Based Identifier** identifies
+the exact bytes of a digital artifact. A **Key-Based Identifier** identifies
+the signing key used to verify a statement. Signed, linked statements concerning
+the artifact form an **Evidence Graph**. Evaluating that evidence under an
+identified **rulebook** derives **Consequential State**: what follows from the
+available evidence. **Recognition** determines whether a relying party accepts
+that result for a stated purpose, subject to applicable institutional, contractual,
+and legal requirements. Neither identifiers nor signatures alone establish truth,
+authority, or effect. See the [definitions, axioms, and maxims](openetr/axioms.md)
+for the model in more detail.
+
 ## Digital Copies Should Function Like Their Originals
 
 Copying was never the hard problem. Digital systems can already reproduce
