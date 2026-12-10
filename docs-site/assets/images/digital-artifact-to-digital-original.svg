@@ -68,7 +68,7 @@
   <rect x="50" y="158" width="365" height="400" rx="16" fill="url(#artifact)" filter="url(#shadow)"/>
   <text x="232" y="194" text-anchor="middle" class="label blue">PRIMITIVE 1</text>
   <text x="232" y="238" text-anchor="middle" class="card-title ink">Digital Artifact</text>
-  <text x="232" y="274" text-anchor="middle" class="card-subtitle ink">Uniquely identifiable content.</text>
+  <text x="232" y="274" text-anchor="middle" class="card-subtitle ink">Hash-Based Identifier</text>
   <g transform="translate(174 310) scale(0.9)" color="#0b2347">
     <path class="icon-line" d="M20 0h80l34 34v116H20z"/>
     <path class="icon-line" d="M100 0v36h34"/>
@@ -77,7 +77,7 @@
     <path class="icon-line" d="M42 100h64"/>
     <path class="icon-line" d="M42 122h48"/>
   </g>
-  <text x="232" y="482" text-anchor="middle" class="body ink">The content.</text>
+  <text x="232" y="482" text-anchor="middle" class="body ink">Identifies the exact bytes.</text>
 
   <rect x="562" y="158" width="456" height="400" rx="16" fill="url(#dcr)" filter="url(#shadow)"/>
   <text x="790" y="194" text-anchor="middle" class="label green">PRIMITIVE 2</text>

@@ -75,7 +75,7 @@ For example, a warehouse receipt system may use terms such as:
 
 OpenETR should not force those users to speak in protocol terms. Instead, the domain adapter or host system should map those terms to OpenETR concepts such as:
 
-- Digital Artifact digest and object id;
+- Digital Artifact Hash-Based Identifier (the SHA-256 digest in the current binding) and object id;
 - Anchor Event;
 - evidence event;
 - control graph;
@@ -185,6 +185,16 @@ An integrator may choose another protocol, event log, message format, database r
 - verifier-policy inputs.
 
 The practical interoperability point is this: systems using the OpenETR Nostr wire format can interoperate directly through compatible relays and event queries. Systems using another wire format must define a faithful mapping if they want to exchange evidence with Nostr-based OpenETR systems.
+
+### Identifier Roles
+
+Map artifact references to **Hash-Based Identifiers** and signing-key references
+to **Key-Based Identifiers**. The former identifies exact artifact bytes; the
+latter identifies verification material for signed statements. Preserve the
+specified algorithm and encoding when translating between application, resolver,
+and wire-format representations. Neither identifier establishes business identity,
+authority, truth, or effect, and the same artifact may have multiple candidate
+anchors. See the [canonical definitions and identifier diagram](../../docs-site/openetr/axioms.md).
 
 ## Component And Service Boundary
 

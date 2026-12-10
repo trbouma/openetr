@@ -325,12 +325,34 @@ candidate chains, issue findings, and derive Consequential State
 structured finding that identifies a policy or evidence concern without
 making otherwise authentic signed evidence disappear
 
+### 3.28 Hash-Based Identifier
+
+HBI
+
+identifier derived by applying a specified cryptographic hash function to the
+exact bytes of a Digital Artifact
+
+Note 1 to entry: An HBI enables independent verification that retrieved or
+presented bytes match the identified artifact, subject to the security
+properties of the specified hash function. It does not establish truth,
+provenance, authority, or effect.
+
+Note 2 to entry: A cryptographic digest is the underlying value. The hash
+algorithm and encoding shall be specified by the applicable binding. Different
+encodings of the same digest do not identify different artifacts.
+
+Note 3 to entry: An HBI does not identify a unique Evidence Graph or Digital
+Original. Multiple candidate anchors and graphs can concern the same artifact.
+A KBI identifies signing-key verification material; an HBI identifies artifact
+bytes. Neither alone establishes recognition.
+
 ## 4 Abbreviated terms
 
 **AML** anti-money laundering  
 **API** application programming interface  
 **CLI** command-line interface  
 **ETR** electronic transferable record  
+**HBI** Hash-Based Identifier<br>
 **JSON** JavaScript Object Notation  
 **KBI** Key-Based Identifier<br>
 **KYC** know your customer  
@@ -1520,8 +1542,9 @@ recognition of an event.
 
 ## B.1 Ten axioms
 
-1. **The digest identifies the artifact.** A Digital Artifact is identified by
-   a cryptographic digest, independently of its filename, location, format, or
+1. **The Hash-Based Identifier identifies the artifact.** A Digital Artifact is identified by
+   an HBI derived from its exact bytes using a specified cryptographic hash function,
+   independently of its filename, location, format, or
    number of copies.
 2. **A signature attributes a statement.** Every OpenETR event is an immutable,
    attributable statement by a signing key. A valid signature establishes
@@ -1560,7 +1583,7 @@ recognition of an event.
 
 ## B.2 Five maxims
 
-1. **Digests identify.** A cryptographic digest establishes which exact Digital
+1. **Hashes identify artifacts.** A Hash-Based Identifier establishes which exact Digital
    Artifact the evidence concerns, independently of its filename, location, or
    number of identical copies.
 2. **Signatures attribute.** A valid signature establishes that a particular

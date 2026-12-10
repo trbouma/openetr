@@ -173,7 +173,9 @@ because it is neither. In that spirit, OpenETR uses **digital things** as a
 broader protocol description, not as the legal name of the third category or a
 claim that every Digital Artifact is property.
 
-**What is the digital thing?** The **Digital Artifact**, identified by a digest.
+**What is the digital thing?** The **Digital Artifact**, identified by a
+**Hash-Based Identifier** derived from its exact bytes. A **Key-Based Identifier**,
+by contrast, identifies the signing key used to verify a statement about it.
 
 **What happened concerning it?** The **Evidence Graph**, containing
 evidence signed by actors.

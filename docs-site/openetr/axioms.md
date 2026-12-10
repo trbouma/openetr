@@ -21,7 +21,12 @@ the Control Graph remains a ruleset-specific subset. The rename does not
 change the wire format or the meaning of Digital Artifact or Digital Original.
 
 - A **Digital Artifact** is persistent digital content with a unique content
-  identity, normally established by a cryptographic digest.
+  identity, normally expressed as a Hash-Based Identifier.
+- A **Hash-Based Identifier (HBI)** is an identifier derived by applying a
+  specified cryptographic hash function to the exact bytes of a Digital
+  Artifact. It enables independent verification that presented bytes match
+  the identified artifact. It does not establish truth, provenance, authority,
+  or effect, nor identify a unique Evidence Graph or Digital Original.
 - An **Evidence Graph** is the signed evidence structure from
   which defined rules derive Consequential State concerning a Digital Artifact
   after the evidence is validated.
@@ -45,9 +50,26 @@ model's foundational propositions.
 
 ![OpenETR model showing Digital Artifact, Evidence Graph, Consequential State, Digital Original, Recognition, and Effect](../assets/images/openetr-model.png)
 
-### 1. The Digest Identifies The Artifact
+```mermaid
+flowchart TD
+    H["Hash-Based Identifier: which artifact?"] --> A["Digital Artifact: exact bytes"]
+    K["Key-Based Identifier: which signing key?"] --> S["Signature verification: attributable statements"]
+    A --> G["Evidence Graph: statements concerning the artifact"]
+    S --> G
+    G --> R["Evaluation under an identified rulebook"]
+    R --> C["Consequential State: what follows?"]
+    C --> P["Recognition: acceptance for a stated purpose"]
+```
 
-A **Digital Artifact** is identified by a cryptographic digest, independently
+The identifier roles are complementary. A cryptographic digest is the value
+underlying an HBI; SHA-256 is OpenETR's current artifact hash function. Hex and
+unpadded Base64URL can represent the same digest. Neither identifier alone
+establishes the truth of a statement or an actor's authority.
+
+### 1. The Hash-Based Identifier Identifies The Artifact
+
+A **Digital Artifact** is identified by a **Hash-Based Identifier**, derived
+from its exact bytes using a specified cryptographic hash function, independently
 of its filename, location, format, or number of copies.
 
 ### 2. A Signature Attributes A Statement
@@ -126,7 +148,7 @@ every participant to use an identical rulebook for every purpose.
 
 The same model can be expressed in five short statements:
 
-1. **Digests identify.** A cryptographic digest establishes which exact Digital
+1. **Hashes identify artifacts.** A Hash-Based Identifier establishes which exact Digital
    Artifact the evidence concerns, independently of its filename, location, or
    number of identical copies.
 2. **Signatures attribute.** A valid signature establishes that a particular

@@ -60,6 +60,24 @@ lowercase hexadecimal representation is the canonical wire encoding used in
 NIP-01 events and relay filters. `npub` is the NIP-19 human-readable encoding
 of the same KBI.
 
+## Hash-Based Identifier Mapping
+
+A **Hash-Based Identifier (HBI)** identifies a Digital Artifact by applying a
+specified cryptographic hash function to its exact bytes. In this binding,
+the hash function is SHA-256 and the `o` tag carries the digest as 64 lowercase
+hexadecimal characters. Queries continue to use `#o` with that encoding.
+
+Where a resolver profile permits unpadded Base64URL, it is another encoding
+of the same 32-byte digest, not a different artifact identifier. It must be
+decoded and converted to the canonical hexadecimal form for the `o` tag and
+relay filters. The hash algorithm is specified by this binding; no algorithm
+prefix or new tag is introduced.
+
+The HBI answers which artifact; the KBI answers which signing key. An HBI does
+not identify a unique anchor, Evidence Graph, or Digital Original, and neither
+identifier establishes truth, authority, or recognition. This terminology
+does not change event IDs, kinds, signatures, tags, or existing query behavior.
+
 ## Event Families
 
 The current OpenETR wire format uses two event families:
