@@ -98,6 +98,27 @@ retention and removal boundaries rather than silently witness all relay traffic.
 
 ## Learning from NIP-03
 
+### Contents, signatures and observation time
+
+An event ID answers **which contents?**, not **when were they signed?** It excludes
+the signature and, by itself, establishes no observation time. An earlier
+commitment to unsigned contents cannot show that a signature produced later
+already existed.
+
+Spurline's receipt carries both `event_id` and `signed_event_digest`. The latter
+hashes a fixed domain separator, the event ID bytes and the **exact original
+signature bytes** together. The witness signs the receipt containing this digest
+and its observation claim. A separate signature-only hash is unnecessary:
+replacing the signature changes the combined commitment even when the event ID
+stays the same. This applies to supported classical and PQ subject profiles.
+
+Verifiers must check that commitment, not merely discover a receipt referencing
+the event ID. Binding and witness authorship are distinct from trusting the
+claimed time; authorization and clock assessment remain separate. See the
+[technical binding definition](https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_RELAY_WITNESS_RECORDS_DESIGN_NOTE.md#the-observed-claim-and-signature-binding).
+
+### The earlier attestation approach
+
 [NIP-03](https://github.com/nostr-protocol/nips/blob/master/03.md), the
 OpenTimestamps event-attestation proposal, is currently marked **unrecommended**
 with a vulnerability warning, not formally labeled deprecated (checked

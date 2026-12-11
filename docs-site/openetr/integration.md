@@ -21,6 +21,17 @@ receipts assessed under a separate witness trust policy, not additional
 Core Record Ruleset 1.0 transitions. Spurline implements receipt generation;
 Oakgate implements discovery, signature and exact signed-event binding checks,
 and display. Full witness authorization and trust-policy evaluation is separate.
+
+A receipt referencing an event ID is only a discovery candidate. Because the ID
+excludes the original signature, applications must also verify the receipt's
+`signed_event_digest`: Spurline commits to the event ID and exact signature bytes
+together under a domain separator. This distinguishes observing contents from
+observing that particular signed record. A later signature over the same contents
+cannot reuse the earlier receipt. No separate signature-only hash is required.
+Neither an event ID nor a matching digest alone establishes a trustworthy time;
+the signed observation, authority and clock evidence must be assessed separately.
+See the [binding definition](https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_RELAY_WITNESS_RECORDS_DESIGN_NOTE.md#the-observed-claim-and-signature-binding).
+
 The convention uses existing Nostr events and filters without changing the
 transport or event envelope. Its experimental kind 1418 and receipt schema are
 not an approved NIP or normative OpenETR standard. They could inform future relay

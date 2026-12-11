@@ -143,19 +143,49 @@ over an event ID alone does not establish that the corresponding signature
 existed then: an attacker can precommit unsigned contents and sign them after
 later acquiring the author's key.
 
-The proposed Spurline classical profile defines a commitment as:
+Three questions must be kept separate:
+
+1. **Which contents?** The event ID identifies canonical event contents, including
+   the author's public key, but excludes the signature. The ID alone establishes
+   neither observation nor an observation time.
+2. **Which signed record?** Binding the ID and exact signature identifies the
+   particular signed record the witness says it verified. A later signature over
+   the same contents is not interchangeable with it.
+3. **What observation can be relied on?** The witness signs this binding and its
+   observation claim. Accepting the time still requires assessment of authority,
+   clock evidence, key security and the relying party's policy.
+
+Spurline implements this commitment in the receipt content field
+`signed_event_digest`, alongside the separately recorded `event_id`:
 
 ```text
-SHA256(
+signed_event_digest = SHA256(
   ASCII("spurline.observed-signed-event.v1") || 0x00 ||
   decode_hex(subject.id) || decode_hex(subject.sig)
 )
 ```
 
-The decoded ID and signature have fixed lengths of 32 and 64 bytes respectively.
-The verifier recomputes the subject ID, verifies the subject signature, and
-checks the commitment. Other algorithms require explicitly specified profiles;
-this does not automatically cover PQ events.
+The decoded ID is 32 bytes. A classical Schnorr signature is 64 bytes; supported
+PQ profiles use their own signature lengths. Hash the decoded signature bytes,
+not their hexadecimal text or a signature-only hash. The domain separator ends
+in one zero byte; the SHA-256 result is stored as lowercase hexadecimal. A separate
+`signature_hash` field is unnecessary because the combined digest already binds
+the event ID and exact signature together.
+
+The verifier recomputes the subject ID, verifies its signature under the supported
+subject profile, and compares the recomputed digest with the witness-signed
+receipt content. It also verifies the receipt signature and profile fields.
+Changing the subject signature, even to another valid signature for the same ID,
+must invalidate reuse of the receipt. The receipt's `e` tag enables discovery by
+event ID; a matching tag alone does not establish exact signed-record binding.
+
+The implemented classical and PQ receipt profiles use this commitment. Versions
+1-3 remain classical-only. PQ subjects require version 4 or 5: version 4 uses a
+supported PQ witness signature, while version 5 uses the classical service signer
+and can witness either supported subject type. The witness signing algorithm does
+not change the requirement to bind the subject's exact signature. Unsupported
+versions and algorithms must not be silently interpreted as classical. These are
+experimental Spurline interoperability rules, not changes to Core Record Ruleset 1.0.
 
 Under an accepted witness policy, an observation with bounded clock uncertainty
 supports the conclusion that the signed event existed no later than the upper
