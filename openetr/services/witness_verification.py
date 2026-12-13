@@ -5,8 +5,9 @@ import json
 import os
 from functools import lru_cache
 
-from stroma import validate_signed_event
-from stroma.event_algorithms import select_algorithm
+from coincurve import PublicKeyXOnly
+from stroma import Event, validate_signed_event
+from stroma.event_algorithms import ALGORITHMS, select_algorithm
 from stroma.pq import PQBackend
 
 CLASSICAL = 'nostr-schnorr-secp256k1-v1'
@@ -22,8 +23,47 @@ class UnsupportedReceipt(ValueError):
     pass
 
 
+def _legacy_algorithm(key, tags):
+    """Recognize only the three retired wire forms, never retry a bad signature."""
+    if not isinstance(key, str) or not isinstance(tags, list) or any(
+            not isinstance(tag, list) or not all(isinstance(v, str) for v in tag)
+            for tag in tags):
+        return None
+    declarations = [tag for tag in tags if tag and tag[0] == 'alg']
+    if not declarations and len(key) == 2624:
+        return 'ML-DSA-44'
+    if len(key) == 64 and len(declarations) == 1 and len(declarations[0]) == 2:
+        name = declarations[0][1]
+        if name in ALGORITHMS and ALGORITHMS[name].public_bytes == 32:
+            return name
+    return None
+
+
+def _verify_legacy(event, algorithm, backend):
+    # The marker and alg tags participate in the ID. Never insert or remove them.
+    for field, maximum in [('kind', 65535), ('created_at', 2**63 - 1)]:
+        value = event[field]
+        _require(isinstance(value, int) and not isinstance(value, bool)
+                 and 0 <= value <= maximum, 'Invalid legacy event integer')
+    _require(isinstance(event['content'], str), 'Invalid legacy event content')
+    profile = ALGORITHMS[algorithm]
+    for field, size in [('pubkey', profile.public_bytes), ('sig', profile.signature_bytes)]:
+        value = event[field]
+        _require(isinstance(value, str) and len(value) == size * 2
+                 and all(c in '0123456789abcdef' for c in value), 'Invalid legacy encoding')
+    _require(Event.load(event).calculate_id() == event['id'], 'Legacy event ID mismatch')
+    key, sig, message = (bytes.fromhex(event[k]) for k in ('pubkey', 'sig', 'id'))
+    if algorithm == 'schnorr':
+        valid = PublicKeyXOnly(key).verify(sig, message)
+    else:
+        signer = backend if backend.algorithm == algorithm else backend.for_algorithm(algorithm)
+        valid = signer.verify(message, sig, key, context=b'')
+    _require(valid, 'Invalid legacy signature')
+
+
 def _verify(event, backend):
-    algorithm = select_algorithm(event.get('pubkey'), event.get('tags'))
+    legacy = _legacy_algorithm(event.get('pubkey'), event.get('tags'))
+    algorithm = legacy or select_algorithm(event.get('pubkey'), event.get('tags'))
     if algorithm != 'schnorr' and backend is None:
         path = os.getenv('OPENETR_LIBOQS_PATH', '').strip()
         if not path:
@@ -32,7 +72,10 @@ def _verify(event, backend):
             backend = _backend(path, algorithm)
         except (OSError, ValueError, RuntimeError):
             raise UnsupportedReceipt('Configured PQ backend is unavailable') from None
-    return validate_signed_event(event, pq_backend=backend)
+    if legacy:
+        _verify_legacy(event, algorithm, backend)
+        return algorithm, True
+    return validate_signed_event(event, pq_backend=backend), False
 
 
 def _profile(algorithm):
@@ -57,8 +100,8 @@ def verify_witness_record(receipt, subject, *, pq_backend=None):
         if subject is None:
             result.update(status='Incomplete', detail='Exact subject event is unavailable')
             return result
-        receipt_algorithm = _verify(receipt, pq_backend)
-        subject_algorithm = _verify(subject, pq_backend)
+        receipt_algorithm, old_receipt = _verify(receipt, pq_backend)
+        subject_algorithm, old_subject = _verify(subject, pq_backend)
         _require(subject['created_at'] <= MAX_INTEGER, 'Subject time exceeds receipt profile range')
         fields = {'schema', 'schema_version', 'subject_profile', 'event_id',
                   'signed_event_digest', 'observed_at_ms', 'issued_at_ms',
@@ -109,14 +152,22 @@ def verify_witness_record(receipt, subject, *, pq_backend=None):
                                 bytes.fromhex(subject['id']) + bytes.fromhex(subject['sig'])).hexdigest()
         _require(body['event_id'] == subject['id'] and body['signed_event_digest'] == digest,
                  'Receipt does not bind the exact signed subject')
-        tags = [['e', subject['id']], ['p', subject['pubkey']], ['k', str(subject['kind'])],
+        key = subject['pubkey']
+        author = key if subject_algorithm == 'schnorr' else f'{subject_algorithm}~{key}'
+        tags = [['e', subject['id']], ['p', author], ['k', str(subject['kind'])],
                 ['t', f'spurline-observation-receipt-v{version}']]
-        if version == 5 or (version == 4 and (receipt_algorithm != 'ML-DSA-44'
-                or ['alg', receipt_algorithm] in receipt['tags'])):
+        if version == 4 and not (old_receipt and receipt_algorithm == 'ML-DSA-44'):
             tags.append(['alg', receipt_algorithm])
-        _require(receipt['tags'] == tags, 'Receipt tags do not match subject and profile')
+        if version == 5 and old_receipt:
+            tags.append(['alg', 'schnorr'])
+        bare_tags = [tags[0], ['p', key], *tags[2:]]
+        # Older Spurline used bare references before marked keys existed.
+        bare_pq = author != key and len(key) != 66 and receipt['tags'] == bare_tags
+        _require(receipt['tags'] == tags or bare_pq, 'Receipt tags do not match subject and profile')
+        legacy = old_receipt or old_subject or (bare_pq and subject_algorithm != 'ML-DSA-44')
         result.update(status='Signatures and binding valid',
-                      detail='Stroma verified both signatures; receipt profile and exact subject binding checked.')
+                      detail=('Legacy encoding: both signatures and exact subject binding verified.'
+                              if legacy else 'Stroma verified both signatures; receipt profile and exact subject binding checked.'))
     except UnsupportedReceipt as exc:
         result.update(status='Unsupported', detail=str(exc))
     except (ValueError, TypeError, KeyError, RuntimeError) as exc:

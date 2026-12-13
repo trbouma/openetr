@@ -62,11 +62,19 @@ artifact digest. The result pages show matching witness claims separately from
 control and lifecycle results. No changes to core record evaluation are made.
 
 Discovery preserves raw classical and PQ receipts, including unknown versions.
-Stroma's public `validate_signed_event` API verifies both event IDs and signatures;
+For current events, Stroma's public `validate_signed_event` API verifies both event IDs and signatures;
 Etrix checks receipt versions 1--5, canonical content, exact tags, profile fields,
 time-field consistency, and the commitment to the exact signed subject.
 Results distinguish **Signatures and binding valid**, **Invalid**, **Unsupported**,
 and **Incomplete**. No signature primitives are implemented in the app.
+Current SLH-DSA-128 receipts use a 33-byte public key with a leading 00 byte.
+PQ subject references use `algorithm~wirekey`; classical references remain bare.
+For historical receipts only, Etrix also recognizes bare pre-marker references,
+untagged ML-DSA-44, unmarked tagged SLH-DSA-128, and tagged Schnorr. It checks
+the original event ID with Stroma and verifies retired encodings using Stroma's
+PQ backend or coincurve for Schnorr. Legacy results are identified in the detail.
+This read-only compatibility does not change event signing or relay admission.
+
 Authorization chains, recognized authority, and claimed clock accuracy remain
 **Not evaluated**. A consistent timestamp is not an independently trusted time.
 Do not interpret receipt presence or cryptographic validity as endorsement or
