@@ -21,6 +21,7 @@ Before choosing a custody or recovery architecture, read:
 - [Application-Managed Keys And OpenETR](../../docs-site/policy-briefs/application-managed-keys-and-openetr.md) for the policy overview: protect signing capabilities behind secure authentication and authorization without routinely exposing private keys.
 - [NIST Key Management And OpenETR: Detailed Analysis](OPENETR_NIST_KEY_MANAGEMENT_ANALYSIS_NOTE.md) for custody options, the distinction between account and key recovery, signing-key backup limitations, and the integration checklist. This is design guidance, not a claim of NIST compliance or an implementation security audit.
 - [Customer And Business Verification](OPENETR_NIST_KEY_MANAGEMENT_ANALYSIS_NOTE.md#91-customer-and-business-verification) and [Rulebook Evaluation And Applicable Law](OPENETR_NIST_KEY_MANAGEMENT_ANALYSIS_NOTE.md#92-rulebook-evaluation-and-applicable-law) for the allocation of applicable KYC/KYB, representative-authority, and recognition responsibilities.
+- [Independently Verifiable Governing Documents](OPENETR_GOVERNING_DOCUMENTS_DESIGN_NOTE.md) for recording the rules an issuer invoked, the policy a verifier applied and the evidence needed to revisit a decision.
 
 An integration plan should identify who manages keys, who authenticates and
 authorizes users, who performs any required customer or business verification,

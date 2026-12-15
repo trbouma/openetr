@@ -80,7 +80,7 @@ and clock-policy evaluation remains separate from these cryptographic checks.
 
 Spurline can automatically issue a separate PQ-signed kind-1418 receipt for
 eligible kind-1415/1416 events, without changing the original event. Version 4
-binds the receipt's ML-DSA signing key to the classical commissioned service
+binds the receipt's ML-DSA or SLH-DSA signing key to the classical commissioned service
 through an operator-approved policy. The operator key approves permission, the
 service key signs requests, and the PQ key signs receipts. These are separate roles.
 
@@ -88,7 +88,10 @@ On 7 December 2026 the operator reported a successful remote ML-DSA-44 record
 and receipt round trip in 1.52 seconds after importing an until-revoked grant.
 The [Spurline milestone](https://github.com/trbouma/spurline/blob/main/docs/pq-witness-milestone.md)
 records the event IDs and procedure. The run exercised kind 1415, not kind 1416
-or every supported algorithm. It is deployment evidence, not standards approval.
+or every supported algorithm. On 13 December 2026 the operator also reported a
+successful 3.51-second remote round trip with SLH-DSA-SHA2-128s for both the
+subject and the witness receipt, after renewing the operator-approved policy.
+These are deployment reports, not independent tests or standards approval.
 
 Until-revoked authorization is explicit signed permission, not a default or a
 configuration override. Its authorization schema version 3 has no automatic

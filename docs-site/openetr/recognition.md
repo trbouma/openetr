@@ -76,6 +76,16 @@ inspectable evidence even when they do not contribute to Consequential State.
 
 A domain verifier can add stronger rules, safeguards, or exemptions.
 
+## Checking the rulebook itself
+
+The same tools that identify a certificate can identify the exact rulebook
+or delegation cited by its issuer. A relying party can check those documents,
+decide which authorities it recognizes and record the rules it actually used.
+This makes it possible to explain a past decision even after a website changes.
+
+Read [Who says this certificate counts?](../policy-briefs/verifying-the-rulebook.md)
+for an example or see the [governing documents design note](../docs/specs/OPENETR_GOVERNING_DOCUMENTS_DESIGN_NOTE.md).
+
 ## Source Specs
 
 - [OpenETR Generic Verifier Policy](https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_GENERIC_VERIFIER_POLICY.md)

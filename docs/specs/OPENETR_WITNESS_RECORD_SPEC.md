@@ -1,8 +1,8 @@
 # OpenETR Witness Record Specification
 
-**Version:** 0.2 - Draft for review
+**Version:** 0.3 - Draft for review
 
-**Date:** 7 December 2026
+**Date:** 13 December 2026
 
 **Status:** Optional experimental extension; not an adopted standard or approved NIP
 
@@ -11,7 +11,9 @@
 This draft specifies independently signed observation receipts associated with
 OpenETR Anchor Events and Evidence Events. It formalizes the deployed
 Spurline/Oakgate convention for review, without changing existing signed bytes.
-Specification version 0.2 is not a receipt or authorization `schema_version`.
+Specification version 0.3 is not a receipt or authorization `schema_version`.
+This revision documents the current Spurline v4 encoding; it does not change
+previously signed receipts. Spurline’s separate v5 profile is outside this draft.
 
 The keywords MUST, MUST NOT, SHOULD, SHOULD NOT and MAY express requirements
 for implementations claiming conformance to this draft. They do not impose
@@ -68,52 +70,78 @@ For receipt version `V`, the exact tag array MUST be:
 
 ```text
 [["e", SUBJECT_EVENT_ID],
- ["p", SUBJECT_AUTHOR_HEX],
+ ["p", SUBJECT_AUTHOR_REFERENCE],
  ["k", SUBJECT_KIND_DECIMAL],
  ["t", "spurline-observation-receipt-vV"]]
 ```
 
-Replace `V` with `1`, `2`, `3` or `4`. Version 4 has the algorithm-tag exception
-specified below. Otherwise tags MUST match the subject and content version;
-extra tags, reordered tags, duplicate tags and extra tag elements are invalid
-under these profiles. The `e` tag denotes observation, not a Publisher Notice
-predecessor relationship. Receipts MUST NOT be inserted into notice chains.
+Replace `V` with `1`, `2`, `3` or `4`. `e` MUST equal `content.event_id` and the
+verified subject ID. `p` MUST identify the subject author, `k` MUST equal the
+subject kind in decimal, and `t` MUST match the content version. `e`, `p`, `k`,
+and `t` are discovery fields; the receipt payload stays in signed `content`.
+Version 4 appends its algorithm tag as defined below. Extra, reordered, or
+duplicate tags and extra tag elements are invalid. The `e` tag denotes
+observation, not a Publisher Notice predecessor relationship. Receipts MUST
+NOT be inserted into notice chains.
 
 ### 3.1 Optional version-4 PQ profile
 
-A version-4 receipt MUST have an ML-DSA signature. Its subject MAY use Schnorr
-or a supported ML-DSA signature. The original subject is preserved, not modified
-or re-signed by the witness. These profiles do not extend the accepted signatures
-of the core OpenETR wire format or ruleset without a separately adopted profile.
+A version-4 receipt MUST have a supported ML-DSA or SLH-DSA signature. Its
+subject MAY use Schnorr or any supported PQ profile listed below. The witness
+preserves the original signed subject; it does not modify or re-sign it. These
+profiles do not extend the signatures accepted by the core OpenETR wire format
+or ruleset without a separately adopted profile.
 
-| Algorithm | Profile identifier | Public key bytes | Signature bytes |
+| Algorithm (`alg` value for PQ) | Raw public key bytes | Wire public key bytes | Signature bytes |
 | --- | --- | --- | --- |
-| `schnorr` | `nostr-schnorr-secp256k1-v1` | 32 | 64 |
-| `ML-DSA-44` | `nostr-ml-dsa-44-event-id-v1` | 1312 | 2420 |
-| `ML-DSA-65` | `nostr-ml-dsa-65-event-id-v1` | 1952 | 3309 |
-| `ML-DSA-87` | `nostr-ml-dsa-87-event-id-v1` | 2592 | 4627 |
+| `schnorr` | 32 | 32 | 64 |
+| `ML-DSA-44` | 1312 | 1312 | 2420 |
+| `ML-DSA-65` | 1952 | 1952 | 3309 |
+| `ML-DSA-87` | 2592 | 2592 | 4627 |
+| `SLH-DSA-SHA2-128s` | 32 | 33 | 7856 |
+| `SLH-DSA-SHA2-128f` | 32 | 33 | 17088 |
+| `SLH-DSA-SHA2-192s` | 48 | 48 | 16224 |
+| `SLH-DSA-SHA2-192f` | 48 | 48 | 35664 |
+| `SLH-DSA-SHA2-256s` | 64 | 64 | 29792 |
+| `SLH-DSA-SHA2-256f` | 64 | 64 | 49856 |
+| `SLH-DSA-SHAKE-128s` | 32 | 33 | 7856 |
+| `SLH-DSA-SHAKE-128f` | 32 | 33 | 17088 |
+| `SLH-DSA-SHAKE-192s` | 48 | 48 | 16224 |
+| `SLH-DSA-SHAKE-192f` | 48 | 48 | 35664 |
+| `SLH-DSA-SHAKE-256s` | 64 | 64 | 29792 |
+| `SLH-DSA-SHAKE-256f` | 64 | 64 | 49856 |
 
-Keys and signatures MUST use lowercase hexadecimal. The event ID remains the
-SHA-256 digest of the unchanged Nostr canonical event serialization. ML-DSA
-signs the 32 decoded event-ID bytes with empty context using ordinary ML-DSA,
-not a prehash variant or the textual hex ID. Kinds remain within `0..65535`.
+The Schnorr profile identifier is `nostr-schnorr-secp256k1-v1`. For each PQ
+algorithm it is `nostr-<lowercase algorithm>-event-id-v1`; for example,
+`nostr-slh-dsa-sha2-128s-event-id-v1`.
 
-Without an `alg` tag, only exact public-key lengths of 32 or 1312 bytes select
-Schnorr or ML-DSA-44 respectively. If present, exactly one two-element
-`["alg", NAME]` tag MUST authoritatively select a supported algorithm. Names are
-case-sensitive. Unknown, malformed, duplicate or size-mismatched declarations
-MUST be rejected without fallback. ML-DSA-65/87 require an explicit tag. The tag
-is covered by the event ID and signature; it is not an unsigned top-level field.
+Keys and signatures MUST use lowercase hexadecimal. On wire, SLH-DSA-128 public
+keys are the byte `0x00` followed by the 32-byte raw key. The prefix remains in
+signed data, identifiers and author references; strip it only to verify the
+signature. All other profiles use the raw key as the wire key. The event ID
+remains SHA-256 of the unchanged Nostr canonical event serialization. PQ
+profiles sign the 32 decoded event-ID bytes with empty context using the
+ordinary (pure) algorithm, not the prehash variant or textual hex ID.
 
-For the receipt, the exact four tags above MUST be followed by
-`["alg", "ML-DSA-65"]` or `["alg", "ML-DSA-87"]` for those algorithms.
-ML-DSA-44 receipts MAY omit the tag or append `["alg", "ML-DSA-44"]`.
-No other extra receipt tags are allowed. Subject tags follow the subject's
-profile rather than the receipt's fixed tag ordering.
+A 32-byte wire key MUST be Schnorr with no `alg` tag. Each PQ event MUST carry
+exactly one signed two-element `["alg", ALGORITHM]` tag with the case-sensitive
+algorithm name shown above. Reject missing, malformed, duplicate or mismatched
+declarations and key or signature lengths; do not guess or fall back to Schnorr.
+An otherwise recognized algorithm without an available verifier is unsupported.
+A v4 receipt MUST append its `alg` tag after the four discovery tags. The
+subject follows its own profile, not the receipt's tag order. Older experimental
+untagged ML-DSA-44 receipts are outside this current binding; preserve the original
+bytes and use an explicitly selected historical profile if supported.
 
-Version-4 implementations MUST state their supported algorithms. A structurally
-recognized but unavailable algorithm is unsupported, never successfully verified.
-The deployed milestone below exercises ML-DSA-44 only.
+For a Schnorr subject, the `p` value is its lowercase wire public key. For a PQ
+subject, it is `ALGORITHM~WIRE_PUBLIC_KEY_HEX`, using the full wire key and exact
+algorithm name. Current producers emit the qualified form. For compatibility,
+verifiers MAY accept a bare ML-DSA-44 public key as a `p` reference alias only
+when it matches the verified ML-DSA-44 subject. This is not acceptance of an
+untagged PQ event, and MUST NOT modify receipt bytes before ID/signature checks.
+
+Version-4 implementations MUST state which algorithms they support. Unsupported
+receipts may be preserved but MUST NOT be reported as verified.
 
 ## 4. Content and signed-subject commitment
 
@@ -151,7 +179,7 @@ SHA256(
 ```
 
 The ID contributes exactly 32 bytes. The signature contributes 64 bytes for a
-classical subject or the full ML-DSA signature length from section 3.1. A different
+classical subject or the full PQ signature length from section 3.1. A different
 valid signature for the same ID requires a different commitment. Verifiers MUST
 retain the exact signed subject rather than discard signature variants before
 checking binding. The domain string's `v1` is unchanged across receipt versions
@@ -159,7 +187,7 @@ checking binding. The domain string's `v1` is unchanged across receipt versions
 
 Version 4 adds exactly `receipt_profile`, `witness_service_pubkey`, and
 `clock_mode` to the common fields. `receipt_profile` MUST match the verified
-ML-DSA receipt algorithm. `witness_service_pubkey` MUST be the commissioned
+PQ receipt algorithm. `witness_service_pubkey` MUST be the commissioned
 classical service's 32-byte lowercase hexadecimal public key. Its relationship
 to the PQ signer MUST be established through the authorization policy, not
 accepted merely because the receipt asserts it. `clock_mode` MUST be `bounded`,
@@ -261,8 +289,9 @@ The optional Spurline authorization profile distinguishes three keys: the
 operator approves authority, the classical service key signs requests, and the
 PQ witness key signs v4 receipts. The exact operator-approved policy MUST bind
 the receipt key using `Spurline-Receipt-Public-Key: FULL_LOWERCASE_HEX_PUBLIC_KEY`
-and a matching `Spurline-Receipt-Profile: ml-dsa-44-v4`, `ml-dsa-65-v4`, or
-`ml-dsa-87-v4` line. Applicable clock-policy markers MUST also match. Verifiers
+and an exact `Spurline-Receipt-Profile: <lowercase algorithm>-v4` line (for
+example, `Spurline-Receipt-Profile: slh-dsa-sha2-128s-v4`). The policy key is the
+full wire-encoded key, including the `00` prefix where required. Applicable clock-policy markers MUST also match. Verifiers
 MUST check the policy digest, the receipt's authorization reference, and the
 commissioned service binding. A receipt signature alone grants no authority.
 
@@ -354,8 +383,10 @@ Conformance tests MUST cover the following, as applicable to supported versions:
 - Missing subjects, duplicate hosting, multiple witnesses and conflicting claims.
 - Partial retrieval and unavailable authorization; no change to core evaluation.
 - Live/backfill distinctions and preservation of signed receipts across retries.
-- For v4: native signature validation, strict algorithm selection, full PQ
-  signature commitments, exact tag ordering, and policy/service/key binding.
+- For v4: Schnorr subject with a supported PQ witness and a supported PQ subject
+  with a PQ witness; native signature validation; exact PQ signature commitment;
+  missing or wrong algorithm, key prefix or length; mismatched `p`, `e` or profile;
+  exact tags and policy/service/key binding.
 - For until-revoked authorization: explicit v3 null-expiry semantics, bounded
   request windows, signed renewal chains, suspension/revocation, and legacy rejection.
 
@@ -377,7 +408,11 @@ record acceptance/retrieval, PQ receipt verification and policy binding passed
 in 1.52 seconds. The [milestone record](https://github.com/trbouma/spurline/blob/main/docs/pq-witness-milestone.md)
 contains the event IDs and repeatable procedure. This is one remote smoke test,
 not an independent audit, throughput benchmark, test of kind 1416 or ML-DSA-65/87,
-or proof of complete revocation knowledge. PQ signatures do not provide
+or proof of complete revocation knowledge. On 13 December 2026 the operator also
+reported a successful remote SLH-DSA-SHA2-128s round trip (3.51 seconds) after
+renewing its witness authorization, with SLH-DSA-SHA2-128s as both subject and
+witness signer. The same milestone record documents that test and its limits.
+PQ signatures do not provide
 encryption, accurate clocks, content truth or fully PQ commissioning: the
 operator and service authorization chain still uses classical signatures.
 
@@ -389,5 +424,7 @@ operator and service authorization chain still uses classical signatures.
 - [Spurline receipt profile v1](https://github.com/trbouma/spurline/blob/main/docs/observation-receipt-v1.md)
 - [Spurline receipt profile v2](https://github.com/trbouma/spurline/blob/main/docs/observation-receipt-v2.md)
 - [Spurline system-clock operation](https://github.com/trbouma/spurline/blob/main/docs/system-clock-witness-setup.md)
+- [Spurline witness operation](https://github.com/trbouma/spurline/blob/main/docs/automatic-witness-operation.md)
+- [Stroma event-algorithm registry](https://github.com/trbouma/stroma/blob/main/src/stroma/event_algorithms.py)
 - [NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md)
 - [NIP-03](https://github.com/nostr-protocol/nips/blob/master/03.md)

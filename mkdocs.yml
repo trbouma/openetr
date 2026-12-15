@@ -80,6 +80,7 @@ nav:
       - Component And CLI: openetr/component-and-cli.md
       - Integration Model: openetr/integration.md
       - Recognition Boundary: openetr/recognition.md
+      - Governing Documents: docs/specs/OPENETR_GOVERNING_DOCUMENTS_DESIGN_NOTE.md
   - System Integrators:
       - Overview: system-integrators/index.md
       - How OpenETR Fits: system-integrators/fit.md
@@ -107,6 +108,7 @@ nav:
       - Apostille Documents:
           - Overview: apostille-documents.md
   - Policy Briefs:
+      - Who Says This Certificate Counts?: policy-briefs/verifying-the-rulebook.md
       - Records First — Actors, Evidence, And Authority: policy-briefs/records-first-actors-evidence-and-authority.md
       - Relays as Accountable Witnesses: policy-briefs/relays-as-accountable-witnesses.md
       - Preserving OpenETR Evidence: policy-briefs/preserving-openetr-evidence.md

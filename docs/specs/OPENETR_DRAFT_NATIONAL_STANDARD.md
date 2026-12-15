@@ -1086,6 +1086,27 @@ d) recognition inputs consulted; and
 
 e) the resulting effect or recommendation.
 
+### 13.5 Evidence of governing documents
+
+An implementation may treat a rulebook, delegation, accreditation instrument
+or other governing document as a Digital Artifact under Clauses 7 and 8.
+Its Hash-Based Identifier identifies the exact version in evidence. Signed
+statements concerning publication, amendment or withdrawal may be assessed
+using the same verification procedures as for other Digital Artifacts.
+
+Where a publisher invokes a governing document, the verifier should distinguish
+the version invoked from the verifier policy selected under 11.1. For a
+reproducible assessment, the verifier should retain the identifiers of the
+versions consulted, the supporting authority evidence, the relevant times
+and any limits on retrieval or freshness (see 10.5, 12.7 and 15.6).
+
+Selection of governing rules, recognition of authority and determination of
+legal effect remain external to the core protocol. A reference supplied by a
+publisher does not oblige a relying party to adopt the referenced rules.
+
+Note: Evidence of authority at issuance, evidence of current authority and a
+decision to accept a record today answer distinct questions.
+
 ## 14 Domain adapters
 
 ### 14.1 General
@@ -1706,6 +1727,8 @@ deviations: []
 
 # Bibliography
 
+- OpenETR, [Independently Verifiable Governing Documents](OPENETR_GOVERNING_DOCUMENTS_DESIGN_NOTE.md).
+- Menéndez Muñoz, R. et al., [Verifiable Data Space: Content-Addressed, Versioned Trust Configuration for Federated Ecosystems](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7777199).
 - OpenETR, *Evidence Graph Design Note*.
 - OpenETR, *OpenETR Generic Verifier Policy*.
 - OpenETR, *OpenETR Generic Domain Adapter Specification*.
