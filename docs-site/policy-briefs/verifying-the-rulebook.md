@@ -73,3 +73,6 @@ apply to OpenETR.
 The [design note](../docs/specs/OPENETR_GOVERNING_DOCUMENTS_DESIGN_NOTE.md)
 explores the proposal, its limits and a practical test for integrators.
 See also the [recognition boundary](../openetr/recognition.md).
+
+What if the buyer belongs to a different ecosystem? [Gaia-X and OpenETR](gaia-x-and-openetr.md)
+explores which evidence can travel with the certificate.

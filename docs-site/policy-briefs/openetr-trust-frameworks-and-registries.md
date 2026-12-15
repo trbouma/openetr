@@ -170,6 +170,9 @@ For example, OpenETR could record:
 
 Gaia-X-style governance would still decide compliance and recognition.
 
+The [Gaia-X and OpenETR briefing note](gaia-x-and-openetr.md) follows a
+certificate from a European laboratory to a buyer outside its data space.
+
 OpenETR would preserve what was signed, by whom, about which object, and in what graph relationship.
 
 ## Pan-Canadian Trust Framework Example

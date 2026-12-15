@@ -108,6 +108,7 @@ nav:
       - Apostille Documents:
           - Overview: apostille-documents.md
   - Policy Briefs:
+      - Gaia-X and OpenETR: policy-briefs/gaia-x-and-openetr.md
       - Who Says This Certificate Counts?: policy-briefs/verifying-the-rulebook.md
       - Records First — Actors, Evidence, And Authority: policy-briefs/records-first-actors-evidence-and-authority.md
       - Relays as Accountable Witnesses: policy-briefs/relays-as-accountable-witnesses.md
