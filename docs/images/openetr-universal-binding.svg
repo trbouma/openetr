@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="930" viewBox="0 0 900 930" role="img" aria-labelledby="title desc">
+  <title id="title">OpenETR universal binding</title>
+  <desc id="desc">A signed statement links an artifact identified by its hash to a signing key. Linked statements form an Evidence Graph. Applying a rulebook derives Consequential State. A relying party decides whether to recognize that state for its purpose.</desc>
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; text-anchor: middle; fill: #102849 }
+    .heading { font-size: 34px; font-weight: 700 }
+    .label { font-size: 29px; font-weight: 700 }
+    .detail { font-size: 26px }
+    .line { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
+  </style>
+  <rect width="900" height="930" fill="white"/>
+  <text x="450" y="43" style="font-size:23px;font-weight:bold;letter-spacing:4px;fill:#30577a">OpenETR</text>
+  <text x="450" y="103" style="font-size:54px;font-weight:bold">Universal Binding</text>
+  <g class="line" stroke="#1764a6">
+    <path d="M198 142h35l17 17v46h-52z M232 143v17h17 M210 174h26 M210 187h19"/>
+    <path d="M224 265v19m-8-8 8 8 8-8"/>
+    <path d="M224 359v27q0 15 15 15h211"/>
+  </g>
+  <g class="line" stroke="#00766d">
+    <path d="M680 176a21 21 0 1 0-14-14l-29 29v13h16v-10h11v-8h7z"/>
+    <circle cx="691" cy="153" r="4"/>
+    <path d="M676 265v19m-8-8 8 8 8-8"/>
+    <path d="M676 359v27q0 15-15 15H450"/>
+  </g>
+  <text class="heading" x="224" y="249">Digital Artifact</text>
+  <text class="heading" x="676" y="249">Signing Key</text>
+  <rect x="30" y="297" width="388" height="64" rx="12" fill="#e1effe"/>
+  <rect x="482" y="297" width="388" height="64" rx="12" fill="#d6f4ee"/>
+  <text class="label" x="224" y="339" style="fill:#104f8a">Hash-Based Identifier</text>
+  <text class="label" x="676" y="339" style="fill:#005e56">Key-Based Identifier</text>
+  <g class="line" stroke="#173657">
+    <path d="M450 401v26m-8-8 8 8 8-8 M450 516v50m-8-8 8 8 8-8 M450 654v56m-8-8 8 8 8-8"/>
+  </g>
+  <rect x="180" y="437" width="540" height="79" rx="14" fill="#112e50"/>
+  <text x="450" y="488" class="heading" style="fill:white">Signed Statement</text>
+  <text class="detail" x="326" y="550">Link evidence</text>
+  <rect x="180" y="576" width="540" height="79" rx="14" fill="#d9f3e1"/>
+  <text x="450" y="627" class="heading">Evidence Graph</text>
+  <text class="detail" x="603" y="691">Apply a rulebook</text>
+  <rect x="180" y="720" width="540" height="79" rx="14" fill="#ffe8a6"/>
+  <text x="450" y="771" class="heading">Consequential State</text>
+  <path stroke="#bdcdd9" stroke-width="2" d="M60 835h780"/>
+  <text x="450" y="876" class="label">Recognition</text>
+  <text x="450" y="912" class="detail">The relying party decides what it accepts for its purpose.</text>
+</svg>

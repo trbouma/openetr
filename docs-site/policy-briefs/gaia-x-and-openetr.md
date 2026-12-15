@@ -49,6 +49,8 @@ source for that evidence.
 
 ## What travels with the certificate?
 
+[![A signed statement binds a hash-identified artifact to a signing key. Linked statements form an Evidence Graph. A rulebook determines Consequential State, which a relying party can recognize for its purpose.](../docs/images/openetr-universal-binding.svg)](../docs/images/openetr-universal-binding.svg)
+
 The laboratory could send the PDF through its existing channel and make the
 supporting signed statements available separately. The importer could use
 another application to perform four checks.
@@ -114,6 +116,8 @@ decision after the original circumstances have changed. That includes knowing
 when the evidence is too old or too limited to act on.
 
 ## Further reading
+
+- [Universal and Specific Contexts](../docs/specs/OPENETR_UNIVERSAL_AND_SPECIFIC_CONTEXTS_DESIGN_NOTE.md) explains how a witness can help a buyer assess when a signed statement existed.
 
 - [Who says this certificate counts?](verifying-the-rulebook.md) follows a laboratory through a later withdrawal of accreditation.
 - [Independently Verifiable Governing Documents](../docs/specs/OPENETR_GOVERNING_DOCUMENTS_DESIGN_NOTE.md) examines VDS, VAD and the technical design choices for integrators.

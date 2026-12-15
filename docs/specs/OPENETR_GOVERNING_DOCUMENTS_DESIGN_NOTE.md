@@ -43,6 +43,12 @@ a VDS digest into the artifact tag could identify the wrong bytes.
 
 ## Three decisions to keep separate
 
+[![A signed statement binds a hash-identified artifact to a signing key. Linked statements form an Evidence Graph. A rulebook determines Consequential State, which a relying party can recognize for its purpose.](../images/openetr-universal-binding.svg)](../images/openetr-universal-binding.svg)
+
+Apply this pattern twice. First check the signed statement about the certificate.
+Then check the accrediting body's statement about the delegation that the laboratory
+invoked. Each statement has its own signer and subject.
+
 | Question | Evidence and policy |
 | --- | --- |
 | Was the issuer authorized at issuance? | Check the claimed governance version, delegation scope, key history, effective dates and support for the issuance time. |
@@ -96,6 +102,8 @@ different documents.
 - **Replay.** Reconstruct a prior decision with the retained inputs, then evaluate again using current evidence. Report which input or rule changed and distinguish the historical finding from the present decision.
 
 ## Related documents
+
+- [Universal and Specific Contexts](OPENETR_UNIVERSAL_AND_SPECIFIC_CONTEXTS_DESIGN_NOTE.md) maps the paper's four requirements to OpenETR and Spurline witnessing.
 
 - [Policy brief for general readers](../../docs-site/policy-briefs/verifying-the-rulebook.md)
 - [Committee draft, clause 13.5](OPENETR_DRAFT_NATIONAL_STANDARD.md#135-evidence-of-governing-documents)

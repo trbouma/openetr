@@ -31,9 +31,11 @@ The model has a simple grammatical analogy:
 Actor → signed assertion of an action → identified record
 ```
 
-A public key identifies the cryptographic actor. A SHA-256 digest identifies the
+A public key lets the reader verify a signature. A SHA-256 digest identifies the
 exact artifact bytes, subject to the hash function's security assumptions. A
 signed event binds an assertion to its signer and the referenced object.
+
+[![A signed statement binds a hash-identified artifact to a signing key. Linked statements form an Evidence Graph. A rulebook determines Consequential State, which a relying party can recognize for its purpose.](../docs/images/openetr-universal-binding.svg)](../docs/images/openetr-universal-binding.svg)
 
 In linguistic terms, the actor resembles the agent and the record resembles the
 patient or theme. The analogy is not literal: observing or endorsing an immutable

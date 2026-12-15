@@ -20,6 +20,8 @@ the rules and evidence behind that decision.
 
 ## What travels with the certificate?
 
+[![A signed statement binds a hash-identified artifact to a signing key. Linked statements form an Evidence Graph. A rulebook determines Consequential State, which a relying party can recognize for its purpose.](../docs/images/openetr-universal-binding.svg)](../docs/images/openetr-universal-binding.svg)
+
 Think of a link to a handbook. Six months later, the same link may open a
 revised edition. A digital fingerprint lets someone check whether a saved copy
 matches the edition the laboratory cited, wherever they obtained the copy.

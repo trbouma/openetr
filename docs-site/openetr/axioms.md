@@ -50,17 +50,6 @@ model's foundational propositions.
 
 ![OpenETR model showing Digital Artifact, Evidence Graph, Consequential State, Digital Original, Recognition, and Effect](../assets/images/openetr-model.png)
 
-```mermaid
-flowchart TD
-    H["Hash-Based Identifier: which artifact?"] --> A["Digital Artifact: exact bytes"]
-    K["Key-Based Identifier: which signing key?"] --> S["Signature verification: attributable statements"]
-    A --> G["Evidence Graph: statements concerning the artifact"]
-    S --> G
-    G --> R["Evaluation under an identified rulebook"]
-    R --> C["Consequential State: what follows?"]
-    C --> P["Recognition: acceptance for a stated purpose"]
-```
-
 The identifier roles are complementary. A cryptographic digest is the value
 underlying an HBI; SHA-256 is OpenETR's current artifact hash function. Hex and
 unpadded Base64URL can represent the same digest. Neither identifier alone
@@ -77,6 +66,11 @@ of its filename, location, format, or number of copies.
 Every OpenETR event is an immutable, attributable statement by a signing key.
 A valid signature establishes authorship and integrity; it does not, by
 itself, establish authority, recognition, or legal effect.
+
+[![A signed statement binds a hash-identified artifact to a signing key. Linked statements form an Evidence Graph. A rulebook determines Consequential State, which a relying party can recognize for its purpose.](../docs/images/openetr-universal-binding.svg)](../docs/images/openetr-universal-binding.svg)
+
+The same binding works for a certificate, a photograph or a rulebook.
+The domain supplies the meaning of the statement and the rules for acting on it.
 
 ### 3. An Anchor Begins A Candidate Record
 
@@ -143,6 +137,11 @@ resulting Evidence Graph.
 Portability of evidence does not imply identical interpretation or recognition.
 Semantic interoperability requires compatible domain rules; it does not require
 every participant to use an identical rulebook for every purpose.
+
+The same verification methods can also apply to the governing documents.
+For example, two networks can verify the exact accreditation rules cited by
+a laboratory and still reach different decisions about accepting its results.
+See [Universal and Specific Contexts](../docs/specs/OPENETR_UNIVERSAL_AND_SPECIFIC_CONTEXTS_DESIGN_NOTE.md).
 
 ## Five Maxims
 

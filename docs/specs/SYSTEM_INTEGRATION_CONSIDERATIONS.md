@@ -189,6 +189,8 @@ The practical interoperability point is this: systems using the OpenETR Nostr wi
 
 ### Identifier Roles
 
+[![A signed statement binds a hash-identified artifact to a signing key. Linked statements form an Evidence Graph. A rulebook determines Consequential State, which a relying party can recognize for its purpose.](../images/openetr-universal-binding.svg)](../images/openetr-universal-binding.svg)
+
 Map artifact references to **Hash-Based Identifiers** and signing-key references
 to **Key-Based Identifiers**. The former identifies exact artifact bytes; the
 latter identifies verification material for signed statements. Preserve the

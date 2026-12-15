@@ -80,6 +80,7 @@ nav:
       - Component And CLI: openetr/component-and-cli.md
       - Integration Model: openetr/integration.md
       - Recognition Boundary: openetr/recognition.md
+      - Universal and Specific Contexts: docs/specs/OPENETR_UNIVERSAL_AND_SPECIFIC_CONTEXTS_DESIGN_NOTE.md
       - Governing Documents: docs/specs/OPENETR_GOVERNING_DOCUMENTS_DESIGN_NOTE.md
   - System Integrators:
       - Overview: system-integrators/index.md
