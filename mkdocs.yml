@@ -109,6 +109,7 @@ nav:
       - Apostille Documents:
           - Overview: apostille-documents.md
   - Policy Briefs:
+      - Canada’s Bill C-39 and OpenETR: policy-briefs/canada-bill-c-39-and-openetr.md
       - Verifiable Accountability (Executive Brief): policy-briefs/verifiable-accountability.md
       - Gaia-X and OpenETR: policy-briefs/gaia-x-and-openetr.md
       - Who Says This Certificate Counts?: policy-briefs/verifying-the-rulebook.md

@@ -296,6 +296,8 @@ one platform.
 
 ## Related Reading
 
+- [How OpenETR could support Canada's Bill C-39](canada-bill-c-39-and-openetr.md)
+
 - [Warehouse Receipts Need Consequential State](warehouse-receipts-need-consequential-state.md)
 - [OpenETR And Paperless Trade](openetr-and-paperless-trade.md)
 - [OpenETR, MLETR, And ETDA](openetr-mletr-and-etda.md)

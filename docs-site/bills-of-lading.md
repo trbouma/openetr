@@ -9,6 +9,9 @@ the general OpenETR protocol model.
 
 ## Bill Of Lading Use Case
 
+See [Canada's Bill C-39 and OpenETR](policy-briefs/canada-bill-c-39-and-openetr.md)
+for a proposed demonstration of exclusive control across independent systems.
+
 A bill of lading is not just a PDF or a printable form.
 
 In maritime trade, it may perform several functions:
