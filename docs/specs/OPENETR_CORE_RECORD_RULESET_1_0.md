@@ -805,7 +805,8 @@ core notices merely because their author also signed the anchor.
 
 This section is non-normative.
 
-A future transferable-record ruleset may extend a candidate Evidence Graph with:
+The draft [Transferable Record Ruleset 1.0](./OPENETR_TRANSFERABLE_RECORD_RULESET_1_0.md)
+extends evaluation of a candidate Evidence Graph to address:
 
 - Current Controller;
 - transfer initiation;
@@ -816,7 +817,7 @@ A future transferable-record ruleset may extend a candidate Evidence Graph with:
 - ordering and concurrency rules; and
 - higher-assurance conflict handling.
 
-The future ruleset should depend on Core Record Ruleset 1.0:
+The draft depends on Core Record Ruleset 1.0:
 
 ```text
 Core Record Ruleset 1.0
@@ -832,7 +833,7 @@ The Anchor Publisher and Current Controller are separate roles. A Publisher
 Notice SHALL NOT transfer control, and a transfer SHALL NOT silently change the
 identity of the Anchor Publisher.
 
-A future transferable-record ruleset SHALL define whether and how a Publisher
+A transferable-record ruleset SHALL define whether and how a Publisher
 Position affects transfer-state derivation. Core Record Ruleset 1.0 assigns no
 transfer consequence to a Publisher Notice.
 

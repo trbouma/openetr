@@ -24,6 +24,9 @@ The practical test is whether two independent systems can agree on who
 controls the operative record after a transfer, explain why, and prevent
 the former controller from exercising the same power again.
 
+[Read the draft OpenETR Transferable Record Ruleset 1.0](../docs/specs/OPENETR_TRANSFERABLE_RECORD_RULESET_1_0.md)
+or [go directly to the Bill C-39 mapping in Annex A](../docs/specs/OPENETR_TRANSFERABLE_RECORD_RULESET_1_0.md#annex-a-canadas-bill-c-39-informative).
+
 ## What Parliament is considering
 
 As of 16 December 2026, [Parliament lists Bill C-39 at third reading in the
@@ -84,7 +87,10 @@ each finding to the signed evidence, the rule in force at the time and its
 legal basis. Private agreements cannot override applicable law.
 
 The [Core Record Ruleset 1.0](../docs/specs/OPENETR_CORE_RECORD_RULESET_1_0.md)
-leaves transfer semantics to further rulesets. The [Nostr wire format](../docs/specs/OPENETR_NOSTR_WIRE_FORMAT_SPEC.md)
+leaves transfer decisions to extensions. The draft
+[Transferable Record Ruleset 1.0](../docs/specs/OPENETR_TRANSFERABLE_RECORD_RULESET_1_0.md)
+sets out the proposed tests for exclusive control and divestment.
+The [Nostr wire format](../docs/specs/OPENETR_NOSTR_WIRE_FORMAT_SPEC.md)
 describes transfer initiation and acceptance. A pair of valid signatures
 can still appear on competing transfers. An auditor discovering that conflict
 after delivery would be too late to protect the parties.
