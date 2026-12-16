@@ -3,6 +3,10 @@
 OpenETR is a protocol for deriving consequential state from end-verifiable
 evidence concerning durable electronic records.
 
+The [executive brief on verifiable accountability](../policy-briefs/verifiable-accountability.md)
+follows a warehouse receipt through a correction and an audit after the
+original application has been retired.
+
 Its governing verification discipline is simple:
 
 > Each proof proves only what it proves.

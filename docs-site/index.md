@@ -402,3 +402,9 @@ Key source documents:
 - [OpenETR MLWR Profile](https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_MLWR_PROFILE.md)
 - [MLWR Article Requirements Mapping](https://github.com/trbouma/openetr/blob/main/docs/specs/MLWR_ARTICLE_REQUIREMENTS_MAPPING.md)
 - [Digital Product Passport Requirements Mapping](https://github.com/trbouma/openetr/blob/main/docs/specs/DIGITAL_PRODUCT_PASSPORT_REQUIREMENTS_MAPPING.md)
+
+---
+
+Scan to open [docs.openetr.org](https://docs.openetr.org) on your phone.
+
+[![QR code for https://docs.openetr.org](assets/images/docs-openetr-qr.png){ width="198" }](https://docs.openetr.org)
