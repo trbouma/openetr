@@ -112,6 +112,7 @@ and which evidence it still needs to preserve.
 
 ## Further reading
 
+- [AI training records](../docs/specs/OPENETR_AI_TRAINING_RECORDS_USE_CASE.md) shows how a publisher can verify that a particular edition belonged to a training release and trace its use in a model.
 - [Universal and Specific Contexts](../docs/specs/OPENETR_UNIVERSAL_AND_SPECIFIC_CONTEXTS_DESIGN_NOTE.md) explains the shared verification model and the limits of witness evidence.
 - [Who says this certificate counts?](verifying-the-rulebook.md) explores how to verify the governing documents themselves.
 - [Preserving OpenETR Evidence](preserving-openetr-evidence.md) examines retention, corrections and withdrawals.

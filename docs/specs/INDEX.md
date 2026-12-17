@@ -5,6 +5,8 @@ This directory is reserved for OpenETR specification drafts and supporting docum
 Suggested starting points:
 
 - [OpenETR Core Record Ruleset 1.0](./OPENETR_CORE_RECORD_RULESET_1_0.md)
+- [OpenETR Digital Artifact Collections and Membership Proofs 1.0 (draft)](./OPENETR_DIGITAL_ARTIFACT_COLLECTIONS_AND_MEMBERSHIP_PROOFS_1_0.md)
+- [Verifiable accountability for AI training records (use case)](./OPENETR_AI_TRAINING_RECORDS_USE_CASE.md)
 - [OpenETR Transferable Record Ruleset 1.0 (draft)](./OPENETR_TRANSFERABLE_RECORD_RULESET_1_0.md)
 - [Evidence Retention and Deletion Design Note](./OPENETR_EVIDENCE_RETENTION_AND_DELETION_DESIGN_NOTE.md)
 - [Relay Witness Records Design Note](./OPENETR_RELAY_WITNESS_RECORDS_DESIGN_NOTE.md)

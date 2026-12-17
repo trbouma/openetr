@@ -74,6 +74,7 @@ nav:
       - Evidence Retention and Deletion: https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_EVIDENCE_RETENTION_AND_DELETION_DESIGN_NOTE.md
       - Relay Witness Records: https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_RELAY_WITNESS_RECORDS_DESIGN_NOTE.md
       - Witness Records (Draft): https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_WITNESS_RECORD_SPEC.md
+      - Collections and Membership Proofs 1.0 (Draft): docs/specs/OPENETR_DIGITAL_ARTIFACT_COLLECTIONS_AND_MEMBERSHIP_PROOFS_1_0.md
       - Transferable Record Ruleset 1.0 (Draft): docs/specs/OPENETR_TRANSFERABLE_RECORD_RULESET_1_0.md
       - Inspection Evidence (Draft): https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_INSPECTION_EVIDENCE_SPEC.md
       - Cargo Inspection Profile (Draft): https://github.com/trbouma/openetr/blob/main/docs/specs/OPENETR_CARGO_INSPECTION_PROFILE.md
@@ -89,6 +90,7 @@ nav:
       - Integration Patterns: system-integrators/patterns.md
       - Boundaries And Responsibilities: system-integrators/boundaries.md
   - Domains:
+      - AI Training Records: docs/specs/OPENETR_AI_TRAINING_RECORDS_USE_CASE.md
       - Warehouse Receipts:
           - Overview: getting-started.md
           - China Electronic Documents: china-electronic-warehouse-receipts.md
